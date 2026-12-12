@@ -92,10 +92,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .s3{background:#fff;bottom:9%;left:-4%;transform:rotate(-4deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .strip{overflow:hidden;contain:paint;isolation:isolate;border-top:3px solid #161616;background:#161616;padding:14px 0}
-.track{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
+.track{display:flex;gap:0;width:max-content;animation:slide 45s linear infinite}
 @media(hover:hover){.strip:hover .track{animation-play-state:paused}}
-.track img{height:150px;width:auto;border-radius:12px}
-@keyframes slide{to{transform:translateX(-50%)}}
+.track img{height:150px;width:auto;border-radius:12px;margin-right:14px}
+@keyframes slide{to{transform:translateX(var(--shift,-50%))}}
 @media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.ph{max-width:340px}.s1{left:-2%}.s2{right:-2%}.badge{width:80px;height:80px}.bback{font-size:12px}}
 </style>
 <section class="hero" id="hi">
@@ -789,7 +789,11 @@ window.snapHome=(el,done)=>{el.style.transition='translate .55s cubic-bezier(.3,
 <script>
 {
 const strip=['bf-home','zx-landing','spa-page','jr-home','nomivo','bf-insights','bd-hero','car','edulink','dashboard','bf-savings','datapivot'];
-document.getElementById('track').innerHTML=[...strip,...strip].map(n=>`<img src="img/t-${n}.webp" alt="" decoding="async" height="150">`).join('');
+{const tr=document.getElementById('track'),W={'bf-home':72,'zx-landing':210,'spa-page':210,'jr-home':225,'nomivo':210,'bf-insights':72,'bd-hero':195,'car':210,'edulink':210,'dashboard':210,'bf-savings':72,'datapivot':210};
+ const one=strip.map(n=>`<img src="img/t-${n}.webp" alt="" decoding="async" width="${W[n]}" height="150" style="width:${W[n]}px">`).join('');
+ const build=()=>{const vw=Math.max(innerWidth,screen.width||0);const setW=strip.reduce((a,n)=>a+W[n]+14,0);const k=Math.max(2,Math.ceil(vw/setW)+1);
+  tr.innerHTML=one.repeat(k);const real=tr.children[strip.length].getBoundingClientRect().left-tr.children[0].getBoundingClientRect().left||setW;tr.style.setProperty('--shift',-real+'px');tr.style.animationDuration=Math.round(setW/45)+'s'};
+ build();let rw;addEventListener('resize',()=>{clearTimeout(rw);rw=setTimeout(build,300)})}
 
 const screens=[['bf-onboard','Onboarding'],['bf-home','Home dashboard'],['bf-bills','Bills list'],['bf-detail','Bill detail'],['bf-insights','Insights'],['bf-savings','Savings opportunities'],['bf-history','Payment history'],['bf-payment','Payment details'],['bf-settings','Settings']];
 document.getElementById('reel').innerHTML=screens.map(s=>`<figure><img src="img/${s[0]}.webp" alt="BillFlow ${s[1].toLowerCase()} screen" loading="lazy" width="520" height="1075"><figcaption>${s[1]}</figcaption></figure>`).join('');
