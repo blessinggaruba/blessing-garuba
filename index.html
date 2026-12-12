@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
       <span class="stk s1">Fintech · SaaS · Real estate</span>
       <span class="stk s2">Figma + AI workflows</span>
       <span class="stk s3">Websites too</span>
-      <button type="button" class="badge" id="badge" aria-label="Open to work. Go to contact"><span class="bflip"><span class="bfront"><svg class="brot" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd84d" stroke="#161616" stroke-width="2.5"/><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/><text><textPath href="#cp">OPEN TO WORK · OPEN TO WORK · </textPath></text></svg><i class="bdot"></i></span><span class="bback" aria-hidden="true">Hire me →</span></span></button>
+      <button type="button" class="badge" id="badge" aria-label="Open to work. Tap to flip"><span class="bflip"><span class="bfront"><svg class="brot" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd84d" stroke="#161616" stroke-width="2.5"/><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/><text><textPath href="#cp">OPEN TO WORK · OPEN TO WORK · </textPath></text></svg><i class="bdot"></i></span><span class="bback" aria-hidden="true">Hire me →</span></span></button>
     </div>
   </div>
   <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -726,7 +726,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .bdot{position:absolute;left:50%;top:50%;width:15%;height:15%;translate:-50% -50%;border-radius:50%;background:#e8467c}
 .bdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e8467c;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
-.bback{transform:rotateY(180deg);background:#161616;color:var(--sun);border:2.5px solid #161616;display:grid;place-items:center;font:700 16px var(--s);text-align:center}
+.bback{transform:rotateY(180deg);cursor:pointer;background:#161616;color:var(--sun);border:2.5px solid #161616;display:grid;place-items:center;font:700 16px var(--s);text-align:center}
 .badge.drag .bfront{filter:drop-shadow(5px 5px 0 #161616)}
 @media (prefers-reduced-motion:reduce){.bdot::after{animation:none!important;display:none}.bdot{animation:dotfade 1.6s infinite!important}.bflip{transition:none!important}}
 </style>
@@ -986,9 +986,10 @@ update();
   if(!still&&hist.length>1){const a=hist[0],z=hist[hist.length-1],dt=(z[2]-a[2])/1000||.016;const vx=(z[0]-a[0])/dt,vy=(z[1]-a[1])/dt;vel=Math.max(-1400,Math.min(1400,(vx-vy)*.9))}};
  b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();on=true;moved=false;hist=[];sx=e.clientX;sy=e.clientY;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  b.addEventListener('click',e=>{if(e.detail===0)go()});
- let busy=false;
- function go(){if(busy)return;busy=true;b.classList.add('flip');if(!still)vel=420;
-  setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:still?'auto':'smooth'});setTimeout(()=>{b.classList.remove('flip');busy=false},900)},still?400:750)}
+ let ft;
+ function go(){clearTimeout(ft);
+  if(!b.classList.contains('flip')){b.classList.add('flip');b.setAttribute('aria-label','Hire me. Go to contact');if(!still)vel=420;ft=setTimeout(()=>{b.classList.remove('flip');b.setAttribute('aria-label','Open to work. Tap to flip')},4000);return}
+  b.classList.remove('flip');b.setAttribute('aria-label','Open to work. Tap to flip');document.getElementById('contact').scrollIntoView({behavior:still?'auto':'smooth'})}
 })();
 </script>
 </body>
