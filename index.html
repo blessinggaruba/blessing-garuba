@@ -773,7 +773,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 <script>
 {
 const strip=['bf-home','zx-landing','spa-page','jr-home','nomivo','bf-insights','bd-hero','car','edulink','dashboard','bf-savings','datapivot'];
-document.getElementById('track').innerHTML=[...strip,...strip].map(n=>`<img src="img/${n}.webp" alt="" decoding="async">`).join('');
+document.getElementById('track').innerHTML=[...strip,...strip].map(n=>`<img src="img/t-${n}.webp" alt="" decoding="async" height="150">`).join('');
 
 const screens=[['bf-onboard','Onboarding'],['bf-home','Home dashboard'],['bf-bills','Bills list'],['bf-detail','Bill detail'],['bf-insights','Insights'],['bf-savings','Savings opportunities'],['bf-history','Payment history'],['bf-payment','Payment details'],['bf-settings','Settings']];
 document.getElementById('reel').innerHTML=screens.map(s=>`<figure><img src="img/${s[0]}.webp" alt="BillFlow ${s[1].toLowerCase()} screen" loading="lazy" width="520" height="1075"><figcaption>${s[1]}</figcaption></figure>`).join('');
