@@ -795,6 +795,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 </section>
 
 <script>
+window.outOfPink=el=>{const h=document.getElementById('hi');if(!h)return false;const hr=h.getBoundingClientRect(),st=h.querySelector('.strip'),bottom=st?st.getBoundingClientRect().top:hr.bottom,r=el.getBoundingClientRect(),t=8;
+ return r.left<hr.left-t||r.right>hr.right+t||r.top<hr.top-t||r.bottom>bottom+t};
+window.snapHome=(el,done)=>{el.style.transition='translate .55s cubic-bezier(.3,1.5,.5,1)';el.style.translate='0px 0px';setTimeout(()=>{el.style.transition='';el.style.translate='';done&&done()},600)};
+</script>
+<script>
 {
 const strip=['bf-home','zx-landing','spa-page','jr-home','nomivo','bf-insights','bd-hero','car','edulink','dashboard','bf-savings','datapivot'];
 document.getElementById('track').innerHTML=[...strip,...strip].map(n=>`<img src="img/t-${n}.webp" alt="" decoding="async" height="150">`).join('');
@@ -930,7 +935,7 @@ const jnotes=['The lead story gets the room a magazine cover would, with four ph
 const jt=document.getElementById('jtabs');if(jt){const jimgs=[...document.querySelectorAll('.jwin img')],jn=document.getElementById('jnote'),ju=document.getElementById('jurl'),jurls=['zori-journal.vercel.app','zori-journal.vercel.app/#/a/tailor','zori-journal.vercel.app/#/a/tailor'];
 jt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.j;jt.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-selected',k===i));jimgs.forEach((im,k)=>im.classList.toggle('on',k===i));jn.textContent=jnotes[i];ju.textContent=jurls[i];ju.href='https://'+jurls[i]})}
 
-document.querySelectorAll('.stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false;const mv=e=>{if(!on)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'};const up=()=>{on=false;el.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};el.addEventListener('pointerdown',e=>{e.preventDefault();on=true;el.classList.add('drag');sx=e.clientX-ox;sy=e.clientY-oy;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})});
+document.querySelectorAll('.stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false;const mv=e=>{if(!on)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'};const up=()=>{on=false;el.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(outOfPink(el)){ox=0;oy=0;snapHome(el)}};el.addEventListener('pointerdown',e=>{e.preventDefault();on=true;el.classList.add('drag');sx=e.clientX-ox;sy=e.clientY-oy;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})});
 
 (()=>{const chat=document.querySelector('#about .chat');if(!chat)return;
  const qs=[...chat.querySelectorAll('.q')];const pairs=qs.map(q=>[q,q.nextElementSibling]);
@@ -1009,6 +1014,7 @@ update();
  const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;on=false;b.classList.remove('drag');
   if(!moved){go();return}
   bx=ox;by=oy;
+  if(outOfPink(b)){bx=by=ox=oy=0;snapHome(b);if(!still)vel=-300;return}
   if(!still&&hist.length>1){const a=hist[0],z=hist[hist.length-1],dt=(z[2]-a[2])/1000||.016;const vx=(z[0]-a[0])/dt,vy=(z[1]-a[1])/dt;vel=Math.max(-1400,Math.min(1400,(vx-vy)*.9))}};
  b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();on=true;moved=false;hist=[];sx=e.clientX;sy=e.clientY;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  b.addEventListener('click',e=>{if(e.detail===0)go()});
