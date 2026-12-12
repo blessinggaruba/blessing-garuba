@@ -509,7 +509,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 </style>
 <section class="band" id="nda">
   <div class="wrap">
-    <div class="sh"><div><span class="chip" style="background:#161616;color:#fff">Under NDA</span><h2 style="margin-top:16px">Behind the dashboards</h2></div><p>My most recent work is admin and operations platforms for fintech and marketplace teams. The screens are confidential, but here’s what I designed.</p></div>
+    <div class="sh"><div><span class="chip" style="background:#161616;color:#fff">Under NDA</span><h2 style="margin-top:16px">Behind the dashboards</h2></div><p>My most recent work is admin and operations platforms for fintech and marketplace teams. The screens are confidential, so instead here’s the shape of each product: maps of what I designed, redrawn without any real screens.</p></div>
     <div class="ndag" id="ndag"></div>
     <p class="ndanote">Happy to walk through these on a call. <a href="#contact">Get in touch</a></p>
   </div>
@@ -726,6 +726,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 @media(max-width:820px){.badge{width:80px;height:80px}.bback{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.bdot::after{animation:none!important;display:none}.bdot{animation:dotfade 1.6s infinite!important}.bfront,.bback{transition:none!important}}
 
+
+/* NDA scope maps */
+.smap{margin:0;background:#f3f5f4;border-radius:16px;padding:12px 12px 14px;min-height:250px;display:flex;flex-direction:column;gap:10px}
+.smap figcaption{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--s);letter-spacing:.04em;color:#161616}
+.smap figcaption small{font:600 11px var(--s);background:#161616;color:#fff;border-radius:99px;padding:3px 8px;letter-spacing:0}
+.mt{display:grid;gap:10px;justify-items:center;flex:1;align-content:center}
+.mt .root{background:#161616;color:#fff;font:700 13px var(--s);border-radius:99px;padding:6px 14px;position:relative}
+.mt .root::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:10px;background:#161616}
+.mt .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;border-top:2px solid #161616;padding-top:10px}
+.mt .mods span{background:#fff;border:2px solid #161616;border-radius:10px;padding:7px 6px;text-align:center;font:700 12px/1.2 var(--s)}
+.mt .mods span.wide{grid-column:1/-1;background:var(--sun)}
+.mt .mods small{display:block;font:600 11px var(--s);margin-top:2px}
+.mt .ext{font:600 12px var(--s);border:2px dashed #161616;border-radius:10px;padding:6px 10px}
+.mx{width:100%;border-collapse:collapse;font:600 11.5px var(--s);table-layout:fixed}
+.mx th{text-align:left;font-weight:600;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx thead th{height:62px;vertical-align:bottom;text-align:center;padding:0}
+.mx thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700}
+.mx thead th:first-child{width:38%}
+.mx td{text-align:center;padding:3px 0;border-top:1px solid #dfe5e2}
+.mx tbody th{border-top:1px solid #dfe5e2}
+.mx td i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#161616;vertical-align:middle}
+.mx td:empty::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #c4ccc8;vertical-align:middle}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
+.mg div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.mg em{font:700 11px var(--s);font-style:normal;text-transform:uppercase;letter-spacing:.06em;border:2px solid #161616;border-radius:99px;padding:2px 9px;margin-bottom:2px}
+.mg span{font:600 12px var(--s);background:#fff;border:1.5px solid #cfd7d3;border-radius:8px;padding:3px 8px}
+@media(min-width:861px){.smap{height:360px}}
+.ndag .stat{font:700 14px var(--s);margin:0 6px 8px;color:#161616}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -798,12 +826,19 @@ const apps=[
 document.getElementById('ag').innerHTML=apps.map(a=>`<figure><img src="img/${a[0]}.webp" alt="${a[3]} design" loading="lazy" width="1294" height="924" ${a[0]==='zx-overview'?'style="object-position:top left"':''}><span class="k" style="background:${a[1]}">${a[2]}</span><h3>${a[3]}</h3><p>${a[4]}</p><a href="${a[5]}" ${a[5][0]==='#'?'':'target="_blank" rel="noopener"'}>${a[5][0]==='#'?'Back to my case studies ↑':'View on Behance ↗'}</a></figure>`).join('');
 
 const nda=[
- ['Fintech · Remittance','VeloqPay','Nov 2026 · Contract','An admin platform for running US-to-Nigeria remittances, from customer accounts and identity checks to wallets and payouts.',['Transaction monitoring','KYC & compliance','Failed payout recovery','Account restrictions']],
- ['Marketplace · Operations','Solvra','Feb – May 2026 · Contract','Role-based admin tools for a home-services marketplace, used by four levels of staff from super admins to operations agents.',['Provider approvals','Bookings','Disputes','Payout oversight']],
- ['Fintech · Admin','TrustPay','Jan – Feb 2026 · Contract','A fintech admin dashboard covering users, KYC, transactions, crypto wallets, gift cards, bill payments and flight ticketing.',['Verification review','Fraud monitoring','Reporting','Audit logs']]
+ ['Fintech · Remittance','VeloqPay','Nov 2026 · Contract','An admin platform for running US-to-Nigeria remittances, from customer accounts and identity checks to wallets and payouts.',['Transaction monitoring','KYC & compliance','Failed payout recovery','Account restrictions'],
+  {t:'tree',root:'Admin console',mods:[['Overview'],['Users'],['Verification'],['Compliance'],['Wallets'],['Payments','Transactions · Recipients · Payouts']],extra:'+ Marketing landing page',stat:'6 modules + a landing page'}],
+ ['Marketplace · Operations','Solvra','Feb – May 2026 · Contract','Role-based admin tools for a home-services marketplace, used by four levels of staff from super admins to operations agents.',['Provider approvals','Bookings','Disputes','Payout oversight'],
+  {t:'matrix',roles:['Super admin','Finance admin','Senior ops','Ops agent'],rows:[['Overview',1,1,1,1],['Providers',1,0,1,1],['Customers',1,0,1,1],['Bookings',1,0,1,1],['Disputes',1,0,1,1],['Verification',1,0,1,1],['Payouts',1,1,0,0],['Analytics',1,1,1,0],['Notifications',1,1,1,1],['Settings',1,0,0,0]],stat:'4 roles · 10 areas'}],
+ ['Fintech · Admin','TrustPay','Jan – Feb 2026 · Contract','A fintech admin dashboard covering users, KYC, transactions, crypto wallets, gift cards, bill payments and flight ticketing.',['Verification review','Fraud monitoring','Reporting','Audit logs'],
+  {t:'groups',groups:[['Money','#ffd84d',['Transactions','Crypto','Gift cards','Bill payments','Flight tickets']],['People','#bfe8d2',['Users','KYC & compliance','Support tickets']],['Oversight','#f6b8c8',['Reports & analytics','Security & fraud','Audit log']],['Running it','#d9d2ff',['Dashboard','Notifications','Settings']]],stat:'14 modules'}]
 ];
-const redact='<div class="red" aria-hidden="true"><div class="sb"></div><div class="mn"><div class="kp"><i></i><i></i><i></i></div><div class="ch"></div><div class="ln"><i></i><i></i><i></i><i></i><i></i></div></div><b>UNDER NDA</b></div>';
-document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${redact}<span class="k">${n[0]}</span><h3>${n[1]}</h3><div class="when">${n[2]}</div><p>${n[3]}</p><ul>${n[4].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+const mapHtml=m=>{let h='';
+ if(m.t==='tree')h=`<div class="mt"><span class="root">${m.root}</span><div class="mods">${m.mods.map(x=>`<span${x[1]?' class="wide"':''}><b>${x[0]}</b>${x[1]?`<small>${x[1]}</small>`:''}</span>`).join('')}</div><span class="ext">${m.extra}</span></div>`;
+ if(m.t==='matrix')h=`<table class="mx"><thead><tr><th></th>${m.roles.map(r=>`<th><span>${r}</span></th>`).join('')}</tr></thead><tbody>${m.rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(v=>`<td>${v?'<i></i>':''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ if(m.t==='groups')h=`<div class="mg">${m.groups.map(g=>`<div><em style="background:${g[1]}">${g[0]}</em>${g[2].map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div>`;
+ return `<figure class="smap"><figcaption>Scope map<small>Redrawn, no real screens</small></figcaption>${h}</figure>`};
+document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${mapHtml(n[5])}<span class="k">${n[0]}</span><h3>${n[1]}</h3><div class="when">${n[2]}</div><div class="stat">${n[5].stat}</div><p>${n[3]}</p><ul>${n[4].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const jobs=[
  ['Product Designer','VeloqPay · Remote, Nigeria · Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
  ['Product Designer','Solvra · Remote, Nigeria · Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
