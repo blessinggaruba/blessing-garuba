@@ -317,6 +317,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
     </div>
     <div class="reel" id="reel" tabindex="0" aria-label="BillFlow screens"></div>
     <div class="rn"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
+    <div class="txt">
+      <h4>The problem</h4>
+      <p>Most people don’t forget that they have bills. They forget exactly when each one is due. One overdue notice creates far more stress than the amount deserves, and the usual tools of scattered notes, memory and bank alerts don’t help. The problem was never affordability. It was visibility and control.</p>
+      <h4>The research</h4>
+      <p>I mapped the bills Nigerians actually pay: PHCN electricity, MTN and Airtel data bundles, Netflix and Spotify, insurance premiums, waste collection and savings. Existing finance apps focused on budgeting or banking, not on knowing what’s due next. The emotional pain point wasn’t spending too much. It was being caught off guard.</p>
+      <h4>The design</h4>
+      <p>I started with the information architecture: five core flows covering onboarding, the home dashboard, bill management, insights and payment history. The visual system is a clean blue and white that feels trustworthy without feeling corporate. The home screen went through the most iterations, because it had to put urgent bills first without creating anxiety. Onboarding shows the real product UI inside the phone, so first use matches what was promised.</p>
+      <h4>What I learned</h4>
+      <p>Bill management sits where money, time and anxiety meet. Every decision had to balance clarity with calm, and urgency with reassurance. The most valuable feature came late: Savings Opportunities ended up as the part that sets BillFlow apart.</p>
+    </div>
+    <blockquote class="quote">“Rather than just showing what you owe, BillFlow points out where you could save, so the app shifts from tracking the past to improving what comes next.”<small>On the Savings Opportunities screen</small></blockquote>
     <div class="tryp">
       <div class="trt">
         <span class="trk">Interactive prototype</span>
@@ -329,23 +340,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
         <img src="img/bf-poster.webp" alt="BillFlow onboarding screen" loading="lazy" width="472" height="1031">
         <button type="button" class="play" id="playproto"><span>▶</span>Tap to try it</button>
       </div>
-    </div>
-    <div class="txt">
-      <h4>The problem</h4>
-      <p>Most people don’t forget that they have bills. They forget exactly when each one is due. One overdue notice creates far more stress than the amount deserves, and the usual tools of scattered notes, memory and bank alerts don’t help. The problem was never affordability. It was visibility and control.</p>
-      <h4>The research</h4>
-      <p>I mapped the bills Nigerians actually pay: PHCN electricity, MTN and Airtel data bundles, Netflix and Spotify, insurance premiums, waste collection and savings. Existing finance apps focused on budgeting or banking, not on knowing what’s due next. The emotional pain point wasn’t spending too much. It was being caught off guard.</p>
-      <h4>The design</h4>
-      <p>I started with the information architecture: five core flows covering onboarding, the home dashboard, bill management, insights and payment history. The visual system is a clean blue and white that feels trustworthy without feeling corporate. The home screen went through the most iterations, because it had to put urgent bills first without creating anxiety. Onboarding shows the real product UI inside the phone, so first use matches what was promised.</p>
-      <h4>What I learned</h4>
-      <p>Bill management sits where money, time and anxiety meet. Every decision had to balance clarity with calm, and urgency with reassurance. The most valuable feature came late: Savings Opportunities ended up as the part that sets BillFlow apart.</p>
-    </div>
-    <blockquote class="quote">“Rather than just showing what you owe, BillFlow points out where you could save, so the app shifts from tracking the past to improving what comes next.”<small>On the Savings Opportunities screen</small></blockquote>
-    <div class="decs">
-      <figure><img src="img/dec-status.webp" alt="Bill cards marked overdue and due soon" loading="lazy" width="606" height="660"><h5>Status-coded bill cards</h5><p>Red for overdue, amber for due soon. You can read your situation in seconds.</p></figure>
-      <figure><img src="img/dec-dash.webp" alt="Home dashboard with total due and counters" loading="lazy" width="606" height="660"><h5>Dashboard-first hierarchy</h5><p>Total due, then upcoming, due soon and paid, then the overdue alert.</p></figure>
-      <figure><img src="img/dec-insights.webp" alt="Insights tab with spending breakdown chart" loading="lazy" width="606" height="660"><h5>A dedicated Insights tab</h5><p>A spending breakdown shows where the money goes each month.</p></figure>
-      <figure><img src="img/dec-actions.webp" alt="Bill detail with Mark as paid, Edit and Delete buttons" loading="lazy" width="606" height="660"><h5>Bill detail with clear actions</h5><p>Status and notes up top, with Mark as paid, Edit and Delete.</p></figure>
     </div>
     <a class="more" href="https://www.behance.net/gallery/249640867/BillFlow" target="_blank" rel="noopener">Full case study on Behance ↗</a>
   </div>
@@ -957,7 +951,7 @@ document.querySelectorAll('.stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false;cons
 (()=>{const top=document.querySelector('.top');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('scrolled',y>20);const open=document.getElementById('mmenu').classList.contains('open');top.classList.toggle('hide',y>last&&y>400&&!open);last=y},{passive:true})})();
 /* reveal on scroll */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
- const els=document.querySelectorAll('.case .ch,.sh,.wg a,.ag figure,.jobs li,.ndag article,.abg>div,.jdemo,.jphones figure,.decs figure');
+ const els=document.querySelectorAll('.case .ch,.sh,.wg a,.ag figure,.jobs li,.ndag article,.abg>div,.jdemo,.jphones figure');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*60)+'ms';io.observe(el)})})();
 /* gentle tilt on cards */
