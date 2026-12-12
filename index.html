@@ -90,15 +90,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .s1{background:var(--sun);top:12%;left:-8%;transform:rotate(-8deg)}
 .s2{background:var(--mint);top:46%;right:-6%;transform:rotate(7deg)}
 .s3{background:#fff;bottom:9%;left:-4%;transform:rotate(-4deg)}
-.badge{position:absolute;right:-2%;top:-4%;width:118px;height:118px;animation:spin 18s linear infinite}
-.badge text{font:700 12.5px var(--s);letter-spacing:.06em;fill:#161616}
 @keyframes spin{to{transform:rotate(360deg)}}
 .strip{overflow:hidden;border-top:3px solid #161616;background:#161616;padding:14px 0}
 .track{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
 @media(hover:hover){.strip:hover .track{animation-play-state:paused}}
 .track img{height:150px;width:auto;border-radius:12px}
 @keyframes slide{to{transform:translateX(-50%)}}
-@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.ph{max-width:340px}.s1{left:-2%}.s2{right:-2%}.badge{width:96px;height:96px}}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.ph{max-width:340px}.s1{left:-2%}.s2{right:-2%}.badge{width:96px;height:96px}.bback{font-size:13px}}
 </style>
 <section class="hero" id="hi">
   <div class="wrap hg">
@@ -114,7 +112,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
       <span class="stk s1">Fintech · SaaS · Real estate</span>
       <span class="stk s2">Figma + AI workflows</span>
       <span class="stk s3">Websites too</span>
-      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd84d" stroke="#161616" stroke-width="2.5"/><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/><text><textPath href="#cp">OPEN TO WORK · OPEN TO WORK · </textPath></text><circle cx="60" cy="60" r="9" fill="#e8467c"/></svg>
+      <button type="button" class="badge" id="badge" aria-label="Open to work. Go to contact"><span class="bflip"><span class="bfront"><svg class="brot" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd84d" stroke="#161616" stroke-width="2.5"/><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/><text><textPath href="#cp">OPEN TO WORK · OPEN TO WORK · </textPath></text></svg><i class="bdot"></i></span><span class="bback" aria-hidden="true">Hire me →</span></span></button>
     </div>
   </div>
   <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -654,10 +652,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 @keyframes mark{to{background-size:100% 100%}}
 .stk{cursor:grab;touch-action:none;user-select:none}
 .stk.drag{cursor:grabbing;transition:none;box-shadow:6px 6px 0 #161616;z-index:5}
-.badge{transition:transform .6s}
-.ph:hover .badge{transform:rotate(200deg)}
 .y2{background:#fff;color:#161616}
-@media (prefers-reduced-motion:reduce){.hero h1 span{animation:none;background-size:100% 100%}.ph:hover .badge{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero h1 span{animation:none;background-size:100% 100%}}
 
 /* ask-me chat */
 .askwrap{margin-top:10px;display:grid;justify-items:end;gap:10px;justify-self:stretch}
@@ -717,6 +713,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 /* mobile fixes */
 @media (prefers-reduced-motion:reduce){.strip{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.strip::-webkit-scrollbar{display:none}.track img{scroll-snap-align:start}}
 #about .chat{overflow-anchor:none}
+
+/* open-to-work badge */
+.badge{position:absolute;right:-2%;top:-4%;width:118px;height:118px;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:4;perspective:600px;-webkit-tap-highlight-color:transparent}
+.badge:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:50%}
+.badge.drag{cursor:grabbing}
+.bflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1);border-radius:50%}
+.badge.flip .bflip{transform:rotateY(180deg)}
+.bfront,.bback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
+.brot{width:100%;height:100%;display:block;will-change:transform}
+.brot text{font:700 12.5px var(--s);letter-spacing:.06em;fill:#161616}
+.bdot{position:absolute;left:50%;top:50%;width:15%;height:15%;translate:-50% -50%;border-radius:50%;background:#e8467c}
+.bdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e8467c;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
+.bback{transform:rotateY(180deg);background:#161616;color:var(--sun);border:2.5px solid #161616;display:grid;place-items:center;font:700 16px var(--s);text-align:center}
+.badge.drag .bfront{filter:drop-shadow(5px 5px 0 #161616)}
+@media (prefers-reduced-motion:reduce){.bdot::after{animation:none!important;display:none}.bdot{animation:dotfade 1.6s infinite!important}.bflip{transition:none!important}}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -957,6 +969,27 @@ all.forEach(el=>{let sx,sy,moved=false,on=false;
 clr.addEventListener('click',()=>{[...picked.children].forEach(home);update()});
 update();
 }
+</script>
+
+<script>
+(()=>{const b=document.getElementById('badge');if(!b)return;const rot=b.querySelector('.brot');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const base=still?10:22;let ang=0,vel=base,target=base,last=performance.now();
+ const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;vel+=(target-vel)*Math.min(1,dt*(Math.abs(vel)>Math.abs(target)?1.2:3));ang=(ang+vel*dt)%360;rot.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ if(!still){b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')target=110});b.addEventListener('pointerleave',()=>{target=base})}
+ let sx,sy,ox=0,oy=0,bx=0,by=0,on=false,moved=false,hist=[];
+ const mv=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;b.classList.add('drag');ox=bx+dx;oy=by+dy;b.style.translate=ox+'px '+oy+'px';hist.push([e.clientX,e.clientY,performance.now()]);if(hist.length>6)hist.shift()};
+ const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;on=false;b.classList.remove('drag');
+  if(!moved){go();return}
+  bx=ox;by=oy;
+  if(!still&&hist.length>1){const a=hist[0],z=hist[hist.length-1],dt=(z[2]-a[2])/1000||.016;const vx=(z[0]-a[0])/dt,vy=(z[1]-a[1])/dt;vel=Math.max(-1400,Math.min(1400,(vx-vy)*.9))}};
+ b.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();on=true;moved=false;hist=[];sx=e.clientX;sy=e.clientY;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ b.addEventListener('click',e=>{if(e.detail===0)go()});
+ let busy=false;
+ function go(){if(busy)return;busy=true;b.classList.add('flip');if(!still)vel=420;
+  setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:still?'auto':'smooth'});setTimeout(()=>{b.classList.remove('flip');busy=false},900)},still?400:750)}
+})();
 </script>
 </body>
 </html>
