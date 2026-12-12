@@ -873,18 +873,13 @@ document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${redact}<span cl
 const jobs=[
  ['Product Designer','VeloqPay · Remote, Nigeria','Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
  ['Product Designer','Solvra · Remote, Nigeria','Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
- 'votlax',
+ ['Product Designer &amp; Team Lead','Votlax · Remote, UK','','Aug 2025 – Jun 2026','#ffd84d','Led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.'],
  ['Product Designer','TrustPay · Remote, Nigeria','Contract','Jan – Feb 2026','#ffd6a8','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.'],
  ['UX Auditor / Product Analyst','UX Design Arena · Remote','','Jul 2025 – Jan 2026','#bfe8d2','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.'],
+ ['Product Design Intern','Votlax · Remote, UK','Internship','May – Jul 2025','#d9d2ff','Supported a product redesign through research, wireframing, prototyping and usability testing.'],
  ['Web Designer','VisaMatch UK · Remote','Contract','May 2025','#f6b8c8','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.']
 ];
-const votlax=`<li class="vx"><div><span class="vk">Growth at one company</span><h3>Votlax: intern to team lead</h3><div class="co">Votlax · Remote, UK</div></div><span class="dt" style="background:#ffd84d">May 2025 – Jun 2026</span>
- <ol class="vsteps">
-  <li><span class="vd">May – Jul 2025</span><b>Product Design Intern</b><span class="ty">Internship</span><p>One of three design interns on a product redesign, doing research, wireframing, prototyping and usability testing. When our managers became unreachable ahead of a deadline, I broke the work into tasks, assigned them across the three of us, and we delivered. They were impressed with the work when they returned.</p></li>
-  <li><span class="vd">During the internship</span><b>Intern Lead</b><p>Made intern lead after that, leading the design interns.</p></li>
-  <li><span class="vd">Aug 2025 – Jun 2026</span><b>Product Designer &amp; Team Lead</b><p>Retained after the internship and made team lead for a new group of four design interns. I led the redesign of a music awards website, guided the interns through the work and taught them in the areas where they needed more support. I also led the rollout of a multi-product design system and worked closely with product managers and engineers.</p></li>
- </ol></li>`;
-document.getElementById('jobs').innerHTML=jobs.map(j=>j==='votlax'?votlax:`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}${j[2]?` <span class="ty">${j[2]}</span>`:''}</div></div><span class="dt" style="background:${j[4]}">${j[3]}</span><p>${j[5]}</p></li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}${j[2]?` <span class="ty">${j[2]}</span>`:''}</div></div><span class="dt" style="background:${j[4]}">${j[3]}</span><p>${j[5]}</p></li>`).join('');
 
 const reel=document.getElementById('reel');
 const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*((f?f.offsetWidth:220)+18)*2,behavior:'smooth'})};
