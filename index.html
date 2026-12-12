@@ -741,6 +741,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .has-pop>img:not(.pop),.has-pop>figure:not(.pop){opacity:.6}
 @keyframes wig{0%{rotate:0deg}30%{rotate:-3deg}60%{rotate:2deg}100%{rotate:0deg}}
 @media (prefers-reduced-motion:reduce){.phones3 img,.jphones figure,.reel figure{transition:transform .25s ease,opacity .25s!important}.phones3 img.pop,.jphones figure.pop,.reel figure.pop{animation:none!important}}
+
+/* sticker note extras */
+.xtra{display:grid;gap:6px;margin-top:14px;font:600 14px var(--s);color:#161616}
+.xtra small{font-weight:500;color:#8a8178;margin-left:4px}
+.xtra textarea{font:16px/1.4 var(--s);border:2px solid #d9d0c5;border-radius:12px;padding:10px 12px;resize:vertical;background:#fff;color:#161616;color-scheme:light}
+.xtra textarea:focus{outline:none;border-color:#161616}
+.note{position:relative}
+.hint{font:500 13px var(--s);color:#8a8178;margin-left:auto}
+.hint[hidden],.cpy[hidden]{display:none}
+.cpy{margin-left:auto;background:#fff;color:#161616;border:2px solid #161616;border-radius:99px;padding:10px 16px;font:700 14px var(--s);cursor:pointer}
+.nf .send{margin-left:0}
+.nalt{margin:10px 0 0;font:500 13px var(--s);color:#6b6b6b}
+.stamp{position:absolute;right:26px;top:96px;font:800 22px var(--d);color:var(--hot);border:3px solid var(--hot);border-radius:10px;padding:4px 12px;rotate:-12deg;opacity:0;scale:1.6;pointer-events:none;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1)}
+.note.sent .stamp{opacity:1;scale:1}
+.burst{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.nbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#161616;color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 8px 8px 18px;font:600 15px var(--s);box-shadow:0 10px 30px rgba(0,0,0,.35);translate:0 140%;transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
+.nbar.show{translate:0 0}
+.nbar button{background:var(--sun);color:#161616;border:0;border-radius:99px;padding:10px 16px;font:700 14px var(--s);cursor:pointer}
+@media(min-width:821px){.nbar{display:none}}
+@media (prefers-reduced-motion:reduce){.nbar{transition:translate .2s ease!important}.stamp{transition:opacity .2s!important;scale:1}.burst{display:none}}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -774,9 +795,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
         <p class="hi">Hi Blessing,</p>
         <p class="sub">Here’s what I’d love to talk about:</p>
         <div class="picked" id="picked" aria-live="polite"></div>
-        <div class="nf"><button type="button" class="clr" id="clr" hidden>Start over</button><a class="send off" id="send" href="mailto:fayokebg@gmail.com" aria-disabled="true">Send note →</a></div>
+        <label class="xtra" for="extra"><span>Anything else? <small>Optional</small></span><textarea id="extra" rows="2" maxlength="300" placeholder="Your name, company or a line about the project"></textarea></label>
+        <div class="stamp" id="stamp" aria-hidden="true">Sent ✓</div>
+        <div class="nf"><button type="button" class="clr" id="clr" hidden>Start over</button><span class="hint" id="hint">Add a sticker to send</span><button type="button" class="cpy" id="cpynote" hidden>Copy note</button><a class="send off" id="send" href="mailto:fayokebg@gmail.com" aria-disabled="true">Send note →</a></div>
+        <p class="nalt" id="nalt" hidden>No email app? Copy the note and send it to <b>fayokebg@gmail.com</b>.</p>
       </div>
     </div>
+    <div class="nbar" id="nbar" aria-live="polite"><span id="nbc"></span><button type="button" id="nbgo">See note ↓</button></div>
     <div class="foot"><span>© 2026 Blessing Garuba</span><span>Product Designer · Nigeria</span></div>
   </div>
 </section>
@@ -968,13 +993,16 @@ const tray=document.getElementById('tray'),note=document.getElementById('note'),
 const all=[...tray.querySelectorAll('.sk')];all.forEach((el,i)=>el.dataset.i=i);
 const home=el=>{const g=tray.querySelector(`.gs[data-g="${el.dataset.g}"]`);const after=[...g.children].find(c=>+c.dataset.i>+el.dataset.i);g.insertBefore(el,after||null)};
 const pop=el=>{el.classList.remove('land');void el.offsetWidth;el.classList.add('land')};
-const update=()=>{const ps=[...picked.children];const on=ps.length>0;send.classList.toggle('off',!on);send.setAttribute('aria-disabled',!on);clr.hidden=!on;
+const extra=document.getElementById('extra'),hint=document.getElementById('hint'),cpy=document.getElementById('cpynote'),nalt=document.getElementById('nalt'),nbar=document.getElementById('nbar'),nbc=document.getElementById('nbc');let noteText='';
+const update=()=>{const ps=[...picked.children];const on=ps.length>0;send.classList.toggle('off',!on);send.setAttribute('aria-disabled',!on);clr.hidden=!on;hint.hidden=on;cpy.hidden=!on;nalt.hidden=!on;note.classList.remove('sent');nbc.textContent=ps.length+(ps.length===1?' sticker':' stickers')+' on your note';bar();
   const by=g=>ps.filter(p=>p.dataset.g===g).map(p=>p.textContent).join(', ');
   const lines=[['I’m reaching out about',by('a')],['It’s for',by('b')],['Timing',by('c')]].filter(l=>l[1]).map(l=>l[0]+': '+l[1]);
-  const body='Hi Blessing,\n\n'+lines.join('\n')+'\n\nA bit more about it:\n\n';
+  const more=extra.value.trim();const body='Hi Blessing,\n\n'+lines.join('\n')+'\n\n'+(more?more+'\n\n':'A bit more about it:\n\n');noteText='To: fayokebg@gmail.com\nSubject: A sticker note from your portfolio\n\n'+body;
   send.href='mailto:fayokebg@gmail.com?subject='+encodeURIComponent('A sticker note from your portfolio')+'&body='+encodeURIComponent(body);
   all.forEach(el=>el.setAttribute('aria-pressed',el.parentElement===picked))};
-const toggle=el=>{if(el.parentElement===picked)home(el);else picked.appendChild(el);pop(el);update()};
+const solo=el=>{if(el.dataset.g==='c')[...picked.children].filter(p=>p.dataset.g==='c'&&p!==el).forEach(home)};
+const add=el=>{solo(el);picked.appendChild(el);pop(el);update()};
+const toggle=el=>{if(el.parentElement===picked){home(el);pop(el);update()}else add(el)};
 const overNote=(x,y)=>{const r=note.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
 all.forEach(el=>{let sx,sy,moved=false,on=false;
   const mv=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;el.classList.add('drag');el.style.translate=dx+'px '+dy+'px';note.classList.toggle('over',overNote(e.clientX,e.clientY))};
@@ -982,12 +1010,22 @@ all.forEach(el=>{let sx,sy,moved=false,on=false;
     el.classList.remove('drag');el.style.translate='';note.classList.remove('over');
     if(!moved){toggle(el);return}
     const inNote=e.type==='pointerup'&&overNote(e.clientX,e.clientY);
-    if(inNote&&el.parentElement!==picked){picked.appendChild(el);pop(el);update()}
+    if(inNote&&el.parentElement!==picked){add(el)}
     else if(!inNote&&el.parentElement===picked){home(el);pop(el);update()}};
   el.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();on=true;moved=false;sx=e.clientX;sy=e.clientY;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
   el.addEventListener('click',e=>{if(e.detail===0)toggle(el)});
 });
-clr.addEventListener('click',()=>{[...picked.children].forEach(home);update()});
+clr.addEventListener('click',()=>{[...picked.children].forEach(home);extra.value='';update()});
+extra.addEventListener('input',update);
+cpy.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(noteText);ok=true}catch(e){const t=document.createElement('textarea');t.value=noteText;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+ cpy.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>cpy.textContent='Copy note',1800)});
+send.addEventListener('click',e=>{if(send.classList.contains('off')){e.preventDefault();return}note.classList.add('sent');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=send.getBoundingClientRect(),n=note.getBoundingClientRect(),cs=['#ffd84d','#f6b8c8','#bfe8d2','#d9d2ff','#e8467c'];
+  for(let i=0;i<14;i++){const d=document.createElement('i');d.className='burst';const a=Math.PI*2*i/14;d.style.left=(r.left-n.left+r.width/2)+'px';d.style.top=(r.top-n.top+r.height/2)+'px';d.style.background=cs[i%5];d.style.setProperty('--x',Math.cos(a)*70+'px');d.style.setProperty('--y',Math.sin(a)*70+'px');note.append(d);setTimeout(()=>d.remove(),900)}}});
+let noteVis=false,boardVis=false;
+function bar(){nbar.classList.toggle('show',picked.children.length>0&&boardVis&&!noteVis)}
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{noteVis=es[0].intersectionRatio>.35;bar()},{threshold:[0,.35,.6]}).observe(note);new IntersectionObserver(es=>{boardVis=es[0].isIntersecting;bar()}).observe(document.getElementById('board'))}
+document.getElementById('nbgo').addEventListener('click',()=>note.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}));
 update();
 }
 </script>
