@@ -262,6 +262,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
       <h4>The idea</h4><p>Small business owners trust other owners more than they trust ads. A journal lets Zori earn that trust before the sale, with real problems, naira figures and habits people can try this week. The product appears only where it genuinely helps.</p>
       <h4>Designed for reading</h4><p>A 680px reading column at 18px, pull quotes, and checklist boxes at the end of each guide. The key numbers in the lead story reuse Zori’s dashboard stat cards, so the story and the product share one visual language.</p>
       <h4>One brand, two voices</h4><p>I kept Zori’s Geist type, brand blues, pill tags and 8px buttons, and added an editorial layer: a masthead with a live date, section labels, a sticky header that shrinks as you read and a reading progress bar.</p>
+      <h4>What I did, and what AI did</h4><p>I came up with the concept, designed every page in Figma, extended Zori’s design system for long-form reading and set the direction for the photos and layout. AI tools wrote the code, drafted the articles and helped find the stock photos. I reviewed every page, asked for changes until it matched my designs, and decided when it was ready to launch on Vercel.</p>
       <h4>What’s live</h4><p>11 articles across five sections, section and archive pages, search, About, Write for us and Privacy pages, and a newsletter sign-up, all responsive and deployed on Vercel.</p>
     </div>
   </div>
@@ -769,6 +770,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 @keyframes rise{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
 .hero h1 span{animation-delay:1s!important}
 @media (prefers-reduced-motion:reduce){.hero h1 .w{animation:none}}
+
+/* experience: role types + Votlax progression */
+.jobs .ty{display:inline-block;font:700 12px var(--s);letter-spacing:.02em;padding:3px 9px;border-radius:99px;border:1.5px solid currentColor;margin-left:6px;vertical-align:1px;opacity:.85}
+.jobs li.vx{border-color:var(--ink);background:#fff8d6}
+.vk{display:block;font:700 12px var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.vsteps{grid-column:1/-1;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;position:relative}
+.vsteps li{display:block!important;padding:0 0 18px 28px!important;border:0!important;border-radius:0!important;background:none!important;position:relative}
+.vsteps li:last-child{padding-bottom:0!important}
+.vsteps li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:#161616}
+.vsteps li:not(:last-child)::after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:#161616;opacity:.35}
+.vsteps .vd{display:block;font:600 13px var(--s);color:var(--ink2)}
+.vsteps b{font:700 17px var(--s)}
+.vsteps .ty{margin-left:8px}
+.vsteps p{margin:4px 0 0!important}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -856,16 +871,20 @@ const nda=[
 const redact='<div class="red" aria-hidden="true"><div class="sb"></div><div class="mn"><div class="kp"><i></i><i></i><i></i></div><div class="ch"></div><div class="ln"><i></i><i></i><i></i><i></i><i></i></div></div><b>UNDER NDA</b></div>';
 document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${redact}<span class="k">${n[0]}</span><h3>${n[1]}</h3><div class="when">${n[2]}</div><div class="stat">${n[5]}</div><p>${n[3]}</p><ul>${n[4].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const jobs=[
- ['Product Designer','VeloqPay · Remote, Nigeria · Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
- ['Product Designer','Solvra · Remote, Nigeria · Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
- ['Product Designer &amp; Team Lead','Votlax · Remote, UK','Aug 2025 – Jun 2026','#ffd84d','Led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.'],
- ['Product Designer','TrustPay · Remote, Nigeria · Contract','Jan – Feb 2026','#ffd6a8','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.'],
- ['Product / UX Designer','BrickLane · Ebonyi, Nigeria · Contract','Jan – Feb 2026','#f1dcc8','Designed user journeys, navigation and search for BrickLane, a real estate platform, improving clarity and trust across key flows.'],
- ['UX Auditor / Product Analyst','UX Design Arena · Remote','Jul 2025 – Jan 2026','#bfe8d2','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.'],
- ['Product Design Intern','Votlax · Remote, UK','May – Jul 2025','#d9d2ff','Supported a product redesign through research, wireframing, prototyping and usability testing.'],
- ['Web Designer','VisaMatch UK · Remote · Contract','May 2025','#f6b8c8','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.']
+ ['Product Designer','VeloqPay · Remote, Nigeria','Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
+ ['Product Designer','Solvra · Remote, Nigeria','Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
+ 'votlax',
+ ['Product Designer','TrustPay · Remote, Nigeria','Contract','Jan – Feb 2026','#ffd6a8','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.'],
+ ['Product / UX Designer','BrickLane · Ebonyi, Nigeria','Contract','Jan – Feb 2026','#f1dcc8','Designed user journeys, navigation and search for BrickLane, a real estate platform, improving clarity and trust across key flows.'],
+ ['UX Auditor / Product Analyst','UX Design Arena · Remote','','Jul 2025 – Jan 2026','#bfe8d2','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.'],
+ ['Web Designer','VisaMatch UK · Remote','Contract','May 2025','#f6b8c8','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.']
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}</div></div><span class="dt" style="background:${j[3]}">${j[2]}</span><p>${j[4]}</p></li>`).join('');
+const votlax=`<li class="vx"><div><span class="vk">Growth at one company</span><h3>Votlax: intern to team lead</h3><div class="co">Votlax · Remote, UK</div></div><span class="dt" style="background:#ffd84d">May 2025 – Jun 2026</span>
+ <ol class="vsteps">
+  <li><span class="vd">May – Jul 2025</span><b>Product Design Intern</b><span class="ty">Internship</span><p>Supported a product redesign through research, wireframing, prototyping and usability testing.</p></li>
+  <li><span class="vd">Aug 2025 – Jun 2026</span><b>Product Designer &amp; Team Lead</b><p>Led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.</p></li>
+ </ol></li>`;
+document.getElementById('jobs').innerHTML=jobs.map(j=>j==='votlax'?votlax:`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}${j[2]?` <span class="ty">${j[2]}</span>`:''}</div></div><span class="dt" style="background:${j[4]}">${j[3]}</span><p>${j[5]}</p></li>`).join('');
 
 const reel=document.getElementById('reel');
 const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*((f?f.offsetWidth:220)+18)*2,behavior:'smooth'})};
