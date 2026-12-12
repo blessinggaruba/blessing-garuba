@@ -784,6 +784,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .vsteps b{font:700 17px var(--s)}
 .vsteps .ty{margin-left:8px}
 .vsteps p{margin:4px 0 0!important}
+
+/* expandable experience cards */
+.jobs>li{display:block!important;padding:0!important}
+.jobs .jh{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;width:100%;padding:22px 24px;cursor:pointer;border-radius:22px}
+.jobs .jh:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.jobs .jt{display:block;min-width:0}
+.jobs .jt h3{margin:0}
+.jobs .co{display:block}
+.jobs .sum{display:block;margin-top:8px;color:var(--ink2);font-size:15px}
+.jobs .jr{display:flex;align-items:center;gap:12px;align-self:start}
+.jobs .pm{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;position:relative;flex:none;transition:transform .3s,background .2s}
+.jobs .pm::before,.jobs .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;translate:-50% -50%}
+.jobs .pm::after{rotate:90deg;transition:rotate .3s}
+.jobs li.open .pm::after{rotate:0deg}
+.jobs .jh:hover .pm{background:var(--line)}
+.jobs .ty.ld{background:#ffd84d;color:#161616;border-color:#161616;opacity:1}
+.jobs .jd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.jobs li.open .jd{grid-template-rows:1fr}
+.jobs .jd>div{overflow:hidden;padding:0 24px}
+.jobs li.open .jd>div{padding-bottom:22px}
+.jobs .jd p{margin:0;padding-top:14px;border-top:1.5px solid var(--line);color:var(--ink2);font-size:15.5px;line-height:1.65;max-width:72ch}
+.jobs .ar{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jobs .ar li{font:600 13px var(--s);padding:5px 11px;border-radius:99px;background:var(--line);color:var(--ink)}
+@media(max-width:520px){.jobs .jh{grid-template-columns:minmax(0,1fr)}.jobs .jr{justify-content:space-between;width:100%}}
+@media (prefers-reduced-motion:reduce){.jobs .jd{transition:none}}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -871,15 +896,16 @@ const nda=[
 const redact='<div class="red" aria-hidden="true"><div class="sb"></div><div class="mn"><div class="kp"><i></i><i></i><i></i></div><div class="ch"></div><div class="ln"><i></i><i></i><i></i><i></i><i></i></div></div><b>UNDER NDA</b></div>';
 document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${redact}<span class="k">${n[0]}</span><h3>${n[1]}</h3><div class="when">${n[2]}</div><div class="stat">${n[5]}</div><p>${n[3]}</p><ul>${n[4].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
 const jobs=[
- ['Product Designer','VeloqPay · Remote, Nigeria','Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
- ['Product Designer','Solvra · Remote, Nigeria','Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
- ['Product Designer &amp; Team Lead','Votlax · Remote, UK','','Aug 2025 – Jun 2026','#ffd84d','Led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.'],
- ['Product Designer','TrustPay · Remote, Nigeria','Contract','Jan – Feb 2026','#ffd6a8','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.'],
- ['UX Auditor / Product Analyst','UX Design Arena · Remote','','Jul 2025 – Jan 2026','#bfe8d2','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.'],
- ['Product Design Intern','Votlax · Remote, UK','Internship','May – Jul 2025','#d9d2ff','Supported a product redesign through research, wireframing, prototyping and usability testing.'],
- ['Web Designer','VisaMatch UK · Remote','Contract','May 2025','#f6b8c8','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.']
+ ['Product Designer','VeloqPay · Remote, Nigeria','Contract','Nov 2026','#bfe0ff','Admin platform for US-to-Nigeria remittance operations.','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.',['Transaction monitoring','KYC &amp; compliance','Failed payouts','Account restrictions']],
+ ['Product Designer','Solvra · Remote, Nigeria','Contract','Feb – May 2026','#c8f0dc','Role-based admin tools for a home-services marketplace.','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.',['Provider approvals','Bookings','Disputes','Payouts']],
+ ['Product Designer &amp; Team Lead','Votlax · Remote, UK','','Aug 2025 – Jun 2026','#ffd84d','Team lead for a new group of four design interns.','Retained after my internship and made team lead for a new group of four design interns. I led the redesign of a music awards website, guided the interns through the work and taught them in the areas where they needed more support.<br><br>I also led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.',['Team leadership','Mentoring','Design system','Website redesign'],1],
+ ['Product Designer','TrustPay · Remote, Nigeria','Contract','Jan – Feb 2026','#ffd6a8','Fintech admin dashboard for users, KYC and payments.','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.',['Verification review','Fraud monitoring','Reporting','Audit logs']],
+ ['UX Auditor / Product Analyst','UX Design Arena · Remote','','Jul 2025 – Jan 2026','#bfe8d2','Usability audits for web platforms.','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.',['Usability audits','Heuristic review','Recommendations']],
+ ['Product Design Intern','Votlax · Remote, UK','Internship','May – Jul 2025','#d9d2ff','One of three design interns on a product redesign.','Supported a product redesign through research, wireframing, prototyping and usability testing.<br><br>When our managers became unreachable ahead of a deadline, I broke the work into tasks, assigned them across the three of us, and we delivered. They were impressed with the work when they returned, and I was later made intern lead.',['Research','Wireframing','Prototyping','Usability testing'],1],
+ ['Web Designer','VisaMatch UK · Remote','Contract','May 2025','#f6b8c8','Website redesign for an immigration service.','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.',['Site structure','Typography','Accessibility','SEO']]
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}${j[2]?` <span class="ty">${j[2]}</span>`:''}</div></div><span class="dt" style="background:${j[4]}">${j[3]}</span><p>${j[5]}</p></li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<li><button type="button" class="jh" aria-expanded="false" aria-controls="jd${i}"><span class="jt"><h3>${j[0]}</h3><span class="co">${j[1]}${j[2]?` <span class="ty">${j[2]}</span>`:''}${j[8]?' <span class="ty ld">Leadership</span>':''}</span><span class="sum">${j[5]}</span></span><span class="jr"><span class="dt" style="background:${j[4]}">${j[3]}</span><span class="pm" aria-hidden="true"></span></span></button><div class="jd" id="jd${i}" role="region"><div><p>${j[6]}</p><ul class="ar">${j[7].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></li>`).join('');
+document.querySelectorAll('#jobs .jh').forEach(h=>h.addEventListener('click',()=>{const li=h.parentElement,on=!li.classList.contains('open');li.classList.toggle('open',on);h.setAttribute('aria-expanded',on)}));
 
 const reel=document.getElementById('reel');
 const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*((f?f.offsetWidth:220)+18)*2,behavior:'smooth'})};
@@ -993,7 +1019,7 @@ document.querySelectorAll('.stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false;cons
 (()=>{const top=document.querySelector('.top');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('scrolled',y>20);const open=document.getElementById('mmenu').classList.contains('open');top.classList.toggle('hide',y>last&&y>400&&!open);last=y},{passive:true})})();
 /* reveal on scroll */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
- const els=document.querySelectorAll('.case .ch,.sh,.wg a,.ag figure,.jobs li,.ndag article,.abg>div,.jdemo,.jphones figure');
+ const els=document.querySelectorAll('.case .ch,.sh,.wg a,.ag figure,.jobs>li,.ndag article,.abg>div,.jdemo,.jphones figure');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*60)+'ms';io.observe(el)})})();
 /* gentle tilt on cards */
