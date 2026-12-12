@@ -837,7 +837,7 @@ const apps=[
  ['dashboard','#bfe8d2','Tablet dashboard','Healthcare Hub','Appointments, prescriptions and health stats like heart rate and test results in one view.','https://www.behance.net/gallery/224107643/Dashboard'],
  ['local','#cfe3ff','UX case study, 4 weeks','Get Pesin','Finding trusted service providers nearby and supporting local businesses. Designed with Awoyemi Titilayo.','https://www.behance.net/gallery/226021269/A-full-case-study-of-a-local-business'],
  ['lightdark','#d9d2ff','UI concept','Light vs dark','A game discovery app designed in both themes, to show how one system holds up in light and dark.','https://www.behance.net/gallery/227650293/Light-vs-Dark-Mode-UI-Concept'],
- ['zx-overview','#ffd84d','Today','Where I am now','From these first apps to full products with design systems, role-based dashboards and a live editorial site.','#work']
+ ['zori-now','#ffd84d','Today','Where I am now','From these first apps to full products with design systems, role-based dashboards and a live editorial site.','#work']
 ];
 document.getElementById('ag').innerHTML=apps.map(a=>`<figure><img src="img/${a[0]}.webp" alt="${a[3]} design" loading="lazy" width="1294" height="924" ${a[0]==='zx-overview'?'style="object-position:top left"':''}><span class="k" style="background:${a[1]}">${a[2]}</span><h3>${a[3]}</h3><p>${a[4]}</p><a href="${a[5]}" ${a[5][0]==='#'?'':'target="_blank" rel="noopener"'}>${a[5][0]==='#'?'Back to my case studies ↑':'View on Behance ↗'}</a></figure>`).join('');
 
