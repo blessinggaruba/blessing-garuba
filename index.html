@@ -91,7 +91,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .s2{background:var(--mint);top:46%;right:-6%;transform:rotate(7deg)}
 .s3{background:#fff;bottom:9%;left:-4%;transform:rotate(-4deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.strip{overflow:hidden;border-top:3px solid #161616;background:#161616;padding:14px 0}
+.strip{overflow:hidden;contain:paint;isolation:isolate;border-top:3px solid #161616;background:#161616;padding:14px 0}
 .track{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
 @media(hover:hover){.strip:hover .track{animation-play-state:paused}}
 .track img{height:150px;width:auto;border-radius:12px}
@@ -715,21 +715,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 #about .chat{overflow-anchor:none}
 
 /* open-to-work badge */
-.badge{position:absolute;right:-2%;top:-4%;width:118px;height:118px;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:4;perspective:600px;-webkit-tap-highlight-color:transparent}
+.badge{position:absolute;right:-2%;top:-4%;width:118px;height:118px;padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:4;-webkit-tap-highlight-color:transparent}
 .badge:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:50%}
 .badge.drag{cursor:grabbing}
-.bflip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1);border-radius:50%}
-.badge.flip .bflip{transform:rotateY(180deg)}
-.bfront,.bback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
-.brot{width:100%;height:100%;display:block;will-change:transform}
+.bflip{position:absolute;inset:0;border-radius:50%}
+.bfront,.bback{position:absolute;inset:0;border-radius:50%}
+.bfront{transition:transform .18s ease-in .18s}.badge.flip .bfront{transform:scaleX(0);transition-delay:0s}
+.bback{transform:scaleX(0);transition:transform .18s ease-in}.badge.flip .bback{transform:scaleX(1);transition:transform .22s cubic-bezier(.3,1.5,.5,1) .18s}
+.brot{width:100%;height:100%;display:block}
 .brot text{font:700 12.5px var(--s);letter-spacing:.06em;fill:#161616}
 .bdot{position:absolute;left:50%;top:50%;width:15%;height:15%;translate:-50% -50%;border-radius:50%;background:#e8467c}
 .bdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#e8467c;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
-.bback{transform:rotateY(180deg);cursor:pointer;background:#161616;color:var(--sun);border:2.5px solid #161616;display:grid;place-items:center;font:700 16px var(--s);text-align:center}
+.bback{cursor:pointer;background:#161616;color:var(--sun);border:2.5px solid #161616;display:grid;place-items:center;font:700 16px var(--s);text-align:center}
 .badge.drag .bfront{filter:drop-shadow(5px 5px 0 #161616)}
 @media(max-width:820px){.badge{width:80px;height:80px}.bback{font-size:12px}}
-@media (prefers-reduced-motion:reduce){.bdot::after{animation:none!important;display:none}.bdot{animation:dotfade 1.6s infinite!important}.bflip{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.bdot::after{animation:none!important;display:none}.bdot{animation:dotfade 1.6s infinite!important}.bfront,.bback{transition:none!important}}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
@@ -976,7 +977,8 @@ update();
 (()=>{const b=document.getElementById('badge');if(!b)return;const rot=b.querySelector('.brot');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const base=still?10:22;let ang=0,vel=base,target=base,last=performance.now();
- const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;vel+=(target-vel)*Math.min(1,dt*(Math.abs(vel)>Math.abs(target)?1.2:3));ang=(ang+vel*dt)%360;rot.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(tick)};
+ let vis=true;if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=performance.now();requestAnimationFrame(tick)}}).observe(b);
+ const tick=t=>{if(!vis)return;const dt=Math.min(.05,(t-last)/1000);last=t;vel+=(target-vel)*Math.min(1,dt*(Math.abs(vel)>Math.abs(target)?1.2:3));ang=(ang+vel*dt)%360;rot.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(tick)};
  requestAnimationFrame(tick);
  if(!still){b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')target=110});b.addEventListener('pointerleave',()=>{target=base})}
  let sx,sy,ox=0,oy=0,bx=0,by=0,on=false,moved=false,hist=[];
