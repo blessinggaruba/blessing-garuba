@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blessing Garuba — Product Designer</title>
+<meta name="claude:search" content="A colourful, playful one-page portfolio for a product designer: a pink hero with a big chunky headline, rotated sticker labels and a scrolling strip of project shots, then case studies set on full-width colour fields taken from each project's brand, a grid of website designs on tinted tiles, mobile app cards on yellow, a chat-style about section and a contact block.">
+<meta name="theme-color" content="#f6b8c8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blessing Garuba — Product Designer">
+<meta property="og:description" content="I design web and mobile products across fintech, SaaS and real estate, making the complex feel simple.">
+<meta property="og:image" content="https://blessing-garuba.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Blessing Garuba is a product designer in Nigeria, designing web and mobile products across fintech, SaaS, real estate and service marketplaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#141414);--ink:light-dark(#161616,#f4f2ec);--ink2:light-dark(#4b4b4b,#c9c6bf);--line:light-dark(#e7e3da,#2c2c2c);--card:light-dark(#ffffff,#1e1e1e);--pink:#f6b8c8;--hot:#e8467c;--blue:#2f6bf0;--navy:#101a4d;--sand:#f1dcc8;--terra:#c2643c;--sun:#ffd84d;--mint:#bfe8d2;--lilac:#d9d2ff;--d:'Unbounded',system-ui,sans-serif;--s:'Geist',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--s);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.025em}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.chip{display:inline-block;font:600 14px var(--s);padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:50;padding:16px 0;transition:transform .35s ease,background .3s,padding .3s,box-shadow .3s}
+.top.scrolled{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);box-shadow:0 1px 0 rgba(22,22,22,.08);padding:8px 0}
+.top.hide{transform:translateY(-105%)}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.pill{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:12px;color:#161616}
+.pill a{text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.logo{font:800 22px var(--d);text-decoration:none;color:#161616;letter-spacing:-.02em}
+.navlinks{display:flex;gap:clamp(18px,3.2vw,48px);margin:0 auto}
+.navlinks a{position:relative;padding:10px 0}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.navlinks a:hover::after,.navlinks a.on::after{transform:scaleX(1)}
+.pill .hire{background:var(--sun);color:#161616;font-weight:700;padding:10px 18px;border-radius:99px;border:2px solid #161616;transition:transform .15s,box-shadow .15s}
+.pill .hire:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 #161616}
+.menubtn{display:none;width:44px;height:44px;border:0;border-radius:99px;background:none;color:#161616;cursor:pointer;align-items:center;justify-content:center}
+.menubtn i,.menubtn i::before,.menubtn i::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,background .25s;position:relative}
+.menubtn i::before,.menubtn i::after{content:"";position:absolute;left:0}
+.menubtn i::before{top:-6px}.menubtn i::after{top:6px}
+.menubtn[aria-expanded=true] i{background:transparent}
+.menubtn[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}
+.menubtn[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+.mmenu{display:none}
+@media(max-width:820px){.navlinks{display:none}.menubtn{display:flex}.pill{gap:6px}
+ .mmenu{position:absolute;right:20px;left:20px;top:calc(100% + 4px);background:#161616;border-radius:24px;padding:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);flex-direction:column;gap:2px}
+ .mmenu.open{display:flex;animation:fadein .25s}
+ .mmenu a{color:#fff;text-decoration:none;font:700 20px var(--d);padding:14px 16px;border-radius:16px}
+ .mmenu a:hover,.mmenu a.on{background:var(--pink);color:#161616}}
+.top .wrap{position:relative}
+.tagrow .self{background:var(--sun)!important;color:#161616!important;border-color:#161616!important}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#hi">bg.</a>
+  <nav class="pill" id="nav"><span class="navlinks"><a href="#work">Work</a><a href="#web">Websites</a><a href="#apps">Early work</a><a href="#about">About</a><a href="#experience">Experience</a></span><a class="hire" href="#contact">Hire me</a><button class="menubtn" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i></button></nav>
+  <nav class="mmenu" id="mmenu" aria-label="Menu"><a href="#work">Work</a><a href="#web">Websites</a><a href="#apps">Early work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--pink);color:#161616;margin-top:-100px;padding-top:134px;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(32px,5vw,56px)}
+.hero h1{font-size:clamp(40px,5.6vw,82px)}
+.hero h1 span{display:inline-block;background:#161616;color:var(--pink);padding:0 .14em;border-radius:.18em;transform:rotate(-2deg)}
+.hero .lede{font-size:clamp(18px,1.7vw,21px);max-width:44ch;margin:26px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid #161616;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn.dark{background:#161616;color:#fff}
+.ph{position:relative;max-width:440px;justify-self:center;width:100%}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:220px 220px 28px 28px;border:3px solid #161616;background:#748070}
+.stk{position:absolute;font:700 14px var(--s);padding:8px 14px;border-radius:99px;border:2px solid #161616;white-space:nowrap;box-shadow:3px 3px 0 #161616;transition:transform .25s}
+.stk:hover{transform:rotate(0) scale(1.06)}
+.s1{background:var(--sun);top:12%;left:-8%;transform:rotate(-8deg)}
+.s2{background:var(--mint);top:46%;right:-6%;transform:rotate(7deg)}
+.s3{background:#fff;bottom:9%;left:-4%;transform:rotate(-4deg)}
+.badge{position:absolute;right:-2%;top:-4%;width:118px;height:118px;animation:spin 18s linear infinite}
+.badge text{font:700 12.5px var(--s);letter-spacing:.06em;fill:#161616}
+@keyframes spin{to{transform:rotate(360deg)}}
+.strip{overflow:hidden;border-top:3px solid #161616;background:#161616;padding:14px 0}
+.track{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track img{height:150px;width:auto;border-radius:12px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.ph{max-width:340px}.s1{left:-2%}.s2{right:-2%}.badge{width:96px;height:96px}}
+</style>
+<section class="hero" id="hi">
+  <div class="wrap hg">
+    <div>
+      <span class="chip">Product designer · Nigeria</span>
+      <h1 style="margin-top:20px">Hey, I’m Blessing. I make the complex feel <span>simple.</span></h1>
+      <p class="lede">I design web and mobile products across fintech, SaaS, real estate and local business, combining product thinking with AI-powered workflows to make experiences that are clear, thoughtful and genuinely useful.</p>
+      <div class="btns"><a class="btn dark" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+      <div class="worked"><span>Worked with</span><ul><li>Votlax</li><li>VeloqPay</li><li>Solvra</li><li>TrustPay</li><li>BrickLane</li><li>VisaMatch UK</li></ul></div>
+    </div>
+    <div class="ph">
+      <img src="img/portrait.webp" alt="Portrait of Blessing Garuba" width="864" height="1103" fetchpriority="high">
+      <span class="stk s1">Fintech · SaaS · Real estate</span>
+      <span class="stk s2">Figma + AI workflows</span>
+      <span class="stk s3">Websites too</span>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffd84d" stroke="#161616" stroke-width="2.5"/><path id="cp" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/><text><textPath href="#cp">OPEN TO WORK · OPEN TO WORK · </textPath></text><circle cx="60" cy="60" r="9" fill="#e8467c"/></svg>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<style>
+.case{color:#fff;overflow-x:clip}
+.ch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.case h2{font-size:clamp(34px,4.4vw,62px)}
+.case .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.case .tagrow span{font:600 13px var(--s);padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.stand{font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin:0;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-top:16px;opacity:.85}
+.meta b{font-weight:700}
+.txt{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:940px;margin:clamp(36px,5vw,60px) auto 0;font-size:18px;line-height:1.6}
+.txt h4,.txt p{margin:0;padding:22px 0;border-top:2px solid color-mix(in srgb,currentColor 16%,transparent)}
+.txt h4{font:800 16px/1.4 var(--d);letter-spacing:-.01em;padding-right:24px}
+.txt p{opacity:.95}
+@media(max-width:620px){.txt{grid-template-columns:minmax(0,1fr);font-size:17px}.txt h4{padding-bottom:6px}.txt p{border-top:0;padding-top:0}}
+.quote{font:700 clamp(22px,2.4vw,32px)/1.22 var(--d);letter-spacing:-.02em;margin:clamp(32px,5vw,56px) 0;padding:clamp(22px,3vw,36px);border-radius:28px;transform:rotate(-1deg)}
+.quote small{display:block;font:500 15px var(--s);margin-top:12px;letter-spacing:0}
+.more{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:28px;border-radius:99px;font-weight:700;text-decoration:none;background:#fff;color:#161616;transition:transform .2s}
+.more:hover{transform:translateY(-3px)}
+.shot{margin:0}
+.shot img{width:100%;border-radius:20px}
+.shot figcaption{font-size:14px;margin-top:10px;opacity:.85}
+.shot figcaption b{font-weight:700}
+@media(max-width:820px){.ch{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+#billflow{background:var(--blue)}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.reel figure{flex:0 0 clamp(170px,19vw,226px);margin:0;scroll-snap-align:start;transition:transform .25s}
+.reel figure:nth-child(odd){transform:rotate(-2deg)}
+.reel figure:nth-child(even){transform:rotate(2deg) translateY(10px)}
+.reel figure:hover{transform:rotate(0) translateY(-6px)}
+.reel img{width:100%;border-radius:22px;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.reel figcaption{text-align:center;font-size:14px;margin-top:10px;font-weight:600}
+.rn{display:flex;justify-content:flex-end;gap:8px;margin:6px 0 32px}
+.rn button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:18px;cursor:pointer}
+.rn button:hover{background:#fff;color:var(--blue)}
+.decs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.decs figure{margin:0;background:#fff;color:#161616;border-radius:24px;padding:10px 10px 18px;transition:transform .25s}
+.decs figure:hover{transform:translateY(-6px)}
+.decs img{width:100%;aspect-ratio:606/660;object-fit:cover;border-radius:16px;background:#f3f5fb}
+.decs h5{font:800 15px/1.2 var(--d);margin:14px 8px 4px;letter-spacing:-.01em}
+.decs p{font-size:14.5px;margin:0 8px;color:#4b4b4b}
+#billflow .quote{background:var(--sun);color:#161616}
+@media(max-width:960px){.decs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.decs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="work"></div>
+<article class="case band" id="zori">
+  <div class="wrap">
+    <div class="ch">
+      <div><div class="tagrow"><span>Case study 01</span><span>SaaS</span><span>Web app</span></div><h2>Where every sale comes home</h2></div>
+      <div><p class="stand">Zori Business Hub is a business management platform for electronics retailers. Orders, transactions, inventory, customers, deliveries and analytics live in one clean dashboard, with a responsive experience across desktop and mobile.</p>
+      <div class="meta"><span><b>Role</b> Product Designer</span><span><b>Platform</b> Web, responsive</span><span><b>Year</b> 2026</span></div></div>
+    </div>
+    <div class="galhead"><h3>Explore the product</h3></div>
+    <div class="demo" style="margin-top:20px">
+      <div class="dnav" role="tablist" aria-label="Zori pages" id="znav"></div>
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span id="zurl">app.zori.ng/overview</span></div>
+        <div class="screen" id="zscreen"></div>
+      </div>
+      <div class="znote" id="znote" aria-live="polite"></div>
+    </div>
+    <p class="demohint">Click a page to look around the product. Longer pages scroll inside the window.</p>
+    <div class="txt">
+      <h4>The problem</h4>
+      <p>Electronics retailers juggle a lot at once: orders, payments, stock across many products, deliveries around the city and a growing list of customers. When these live in separate places, things slip. Stock runs out without warning, deliveries go untracked and nobody has a clear view of how the business is doing today.</p>
+      <h4>The goal</h4>
+      <p>Bring everything a retailer needs into one calm workspace, so an owner can open Zori in the morning, see what needs attention and act on it, on a laptop at the shop or a phone on the move.</p>
+      <h4>What I designed</h4>
+      <p>The full product, end to end: sign up and sign in, Overview, Transactions, Orders, Inventory, Customers, Deliveries, Analytics, Activity, Team, Notifications and role permissions. Every area exists on desktop and mobile, alongside a marketing site for both, all built on a design system I created first.</p>
+      <h4>How I approached it</h4>
+      <p>Every page follows the same rhythm: key numbers first, then filters, then the table or list to act from. Anything that needs attention, like low stock, overdue deliveries or new orders, is pulled to the top instead of waiting to be found. Naira amounts and Nigerian names and locations run throughout, so the product feels built for the people who would use it.</p>
+    </div>
+    <div class="galhead"><h3>Built on a design system</h3></div>
+    <div class="stats">
+      <div><b>12</b>product areas</div><div><b>2</b>platforms, desktop and mobile</div><div><b>9</b>steps in the Geist type scale</div><div><b>6</b>surface tokens for depth without shadows</div>
+    </div>
+    <div class="dsys">
+      <div class="chips">
+        <h4>Brand colours</h4>
+        <div class="sw">
+          <div style="--c:#2563eb"><i></i><b>Primary 500</b><code>#2563EB</code><span>Core actions: buttons, links, focus rings</span></div>
+          <div style="--c:#1d4ed8"><i></i><b>Primary 600</b><code>#1D4ED8</code><span>Hover and pressed states</span></div>
+          <div style="--c:#1e40af"><i></i><b>Primary 700</b><code>#1E40AF</code><span>Emphasis, like the active nav item</span></div>
+        </div>
+      </div>
+      <div class="ladder" aria-label="Zori type scale in Geist">
+        <h4>Type scale · Geist</h4>
+        <div><small>Display L · 56 / 800</small><span style="font-size:clamp(30px,3.1vw,52px);font-weight:800">Commerce, scaled.</span></div>
+        <div><small>Display M · 40 / 700</small><span style="font-size:clamp(24px,2.6vw,40px);font-weight:700">Unified operations.</span></div>
+        <div><small>Heading 1 · 32 / 700</small><span style="font-size:clamp(21px,2.1vw,32px);font-weight:700">Merchant Dashboard</span></div>
+        <div><small>Heading 2 · 24 / 700</small><span style="font-size:clamp(18px,1.6vw,24px);font-weight:700">Order Management</span></div>
+        <div><small>Body · 14 / 400</small><span style="font-size:14px">Track orders, inventory and fulfilment across all channels.</span></div>
+        <div><small>Caption · 11 / 500</small><span style="font-size:11px;font-weight:500;letter-spacing:.06em;color:#6b7280">ORDER ID · CREATED · STATUS</span></div>
+      </div>
+    </div>
+    <div class="zmob">
+      <div class="phones3">
+        <img src="img/zm-overview.webp" alt="Zori mobile Overview with key numbers and revenue chart" loading="lazy" width="600" height="1237">
+        <img src="img/zm-inventory.webp" alt="Zori mobile Inventory with stock cards and product list" loading="lazy" width="600" height="1237">
+        <img src="img/zm-transactions.webp" alt="Zori mobile Transactions with totals and a transaction card" loading="lazy" width="600" height="1237">
+      </div>
+      <div>
+        <h3>Made for the shop floor, too</h3>
+        <p>Owners aren’t always at a desk, so every area has a mobile version. Key numbers become a two-by-two grid of cards you can read with one thumb.</p>
+        <p>Wide tables turn into stacked cards, like each product with its stock bar or each transaction with channel, amount and payment method, and the main action, like Add Product or Record Sale, becomes one full-width button.</p>
+      </div>
+    </div>
+    <blockquote class="quote" style="background:#4d6cff;color:#fff">“Designing the system first meant twelve product areas on two platforms still feel like one product.”<small>On building Zori</small></blockquote>
+    <div class="ztwo">
+      <figure class="shot"><img src="img/zx-landing.webp" alt="Zori marketing site: Run your entire business. Without the chaos." loading="lazy" width="1600" height="1145"><figcaption><b>The marketing site.</b> “Run your entire business. Without the chaos.” The pain in four words, then the product itself.</figcaption></figure>
+      <figure class="shot"><img src="img/zx-signin.webp" alt="Zori sign-in screen with illustrated navy panel" loading="lazy" width="1600" height="1138"><figcaption><b>Sign in.</b> A navy brand panel with live business stats, so the product sells itself before you log in.</figcaption></figure>
+    </div>
+    <a class="more" href="https://www.behance.net/gallery/257215709/Zori-Business-Hub" target="_blank" rel="noopener">See Zori on Behance ↗</a>
+  </div>
+</article>
+<article class="case band" id="journal">
+  <div class="wrap">
+    <div class="ch">
+      <div><div class="tagrow"><span>Case study 02</span><span>Editorial</span><span class="live">Live site</span><span>Concept</span></div><h2>A magazine for the people who keep Nigeria’s shops open</h2></div>
+      <div><p class="stand">Zori Journal is an editorial site from Zori, with stories and practical know-how for people running shops, boutiques and online stores. I designed it in Figma and extended Zori’s design system for long-form reading, then built it with AI tools and launched it on Vercel.</p>
+      <div class="meta"><span><b>Role</b> Designer</span><span><b>Built with</b> AI tools, Vercel</span><span><b>Type</b> Self-initiated concept</span><span><b>Year</b> 2026</span></div>
+      <div class="jcta"><a class="go" href="https://zori-journal.vercel.app" target="_blank" rel="noopener">View the live site ↗</a><a class="alt" href="https://zori-journal.vercel.app/#/a/tailor" target="_blank" rel="noopener">Read the lead story ↗</a></div></div>
+    </div>
+    <div class="jdemo">
+      <div class="jtabs" role="tablist" aria-label="Zori Journal pages" id="jtabs"><button type="button" role="tab" aria-selected="true" data-j="0">Homepage</button><button type="button" role="tab" aria-selected="false" data-j="1">Article</button><button type="button" role="tab" aria-selected="false" data-j="2">Reading details</button></div>
+      <div class="jwin"><div class="chrome"><i></i><i></i><i></i><a id="jurl" href="https://zori-journal.vercel.app" target="_blank" rel="noopener">zori-journal.vercel.app</a></div>
+        <img class="on" src="img/jr-home.webp" alt="Zori Journal homepage with the lead story, More from the Journal cards and section navigation" width="1440" height="960" loading="lazy">
+        <img src="img/jr-article.webp" alt="Zori Journal article page with headline, standfirst, byline and a full-width photo" width="1440" height="960" loading="lazy">
+        <img src="img/jr-detail.webp" alt="Article detail with a blue pull quote and Key numbers shown as Zori stat cards" width="1440" height="960" loading="lazy">
+      </div>
+      <p class="jnote" id="jnote" aria-live="polite">The lead story gets the room a magazine cover would, with four photo cards, text-only section rows and a Most read list below.</p>
+    </div>
+    <div class="jphones">
+      <figure><img src="img/jr-m-home.webp" alt="Zori Journal homepage on mobile" width="600" height="1298" loading="lazy"><figcaption><b>Homepage</b></figcaption></figure>
+      <figure><img src="img/jr-m-article.webp" alt="Zori Journal article with pull quote on mobile" width="600" height="1298" loading="lazy"><figcaption><b>Article</b></figcaption></figure>
+      <figure><img src="img/jr-m-section.webp" alt="Zori Journal Money section page on mobile" width="600" height="1298" loading="lazy"><figcaption><b>Section page</b></figcaption></figure>
+    </div>
+    <div class="txt">
+      <h4>The idea</h4><p>Small business owners trust other owners more than they trust ads. A journal lets Zori earn that trust before the sale, with real problems, naira figures and habits people can try this week. The product appears only where it genuinely helps.</p>
+      <h4>Designed for reading</h4><p>A 680px reading column at 18px, pull quotes, and checklist boxes at the end of each guide. The key numbers in the lead story reuse Zori’s dashboard stat cards, so the story and the product share one visual language.</p>
+      <h4>One brand, two voices</h4><p>I kept Zori’s Geist type, brand blues, pill tags and 8px buttons, and added an editorial layer: a masthead with a live date, section labels, a sticky header that shrinks as you read and a reading progress bar.</p>
+      <h4>What’s live</h4><p>11 articles across five sections, section and archive pages, search, About, Write for us and Privacy pages, and a newsletter sign-up, all responsive and deployed on Vercel.</p>
+    </div>
+  </div>
+</article>
+<article class="case band" id="bricklane">
+  <div class="wrap">
+    <div class="ch">
+      <div><div class="tagrow"><span>Case study 03</span><span>Real estate</span><span>Contract</span></div><h2>Verified homes, no guesswork</h2></div>
+      <div><p class="stand">BrickLane is a trust-first real estate platform: buy, rent, book a hotel, find an agent or list your own property, with every listing verified before it goes live. I designed the public site and separate dashboards for buyers, sellers and agents.</p>
+      <div class="meta"><span><b>Role</b> Product / UX Designer</span><span><b>Client</b> BrickLane</span><span><b>Timeline</b> Jan – Feb 2026</span></div></div>
+    </div>
+    <div class="bg">
+      <div class="deckwrap">
+        <button type="button" class="deck" id="deck" aria-label="BrickLane screens. Press to see the next page.">
+          <span class="hint" aria-hidden="true">Click to flip →</span>
+        </button>
+        <div class="deckbar"><div class="dots" id="dots"></div><span id="dcount">1 of 8</span></div>
+        <p class="dcap" id="dcap" aria-live="polite"></p>
+      </div>
+      <div class="txt">
+        <h4>The problem</h4>
+        <p>Property platforms fail people when they front-load complexity, and fake or outdated listings make buyers wary. Location, price and property type are the first three things any house hunter thinks about, so they shouldn’t be buried in a sidebar.</p>
+        <h4>Five ways in</h4>
+        <p>Buy, Rent, Hotels, Agents and Sell each get their own page with a clear promise, like “Verified Homes. No Guesswork.” or “Rent with Confidence.”, so people land straight in the right journey.</p>
+        <h4>What I changed</h4>
+        <p>Search leads with the three filters that matter most. Every card carries a Verified badge, and the property page puts photos, key facts and a contact-agent form side by side, so serious buyers can act without hunting.</p>
+      </div>
+    </div>
+    <div class="galhead"><h3>One platform, three dashboards</h3><div class="roles" role="tablist" aria-label="BrickLane dashboards" id="roles"><button type="button" role="tab" aria-selected="true" data-r="0">Buyer</button><button type="button" role="tab" aria-selected="false" data-r="1">Seller</button><button type="button" role="tab" aria-selected="false" data-r="2">Agent</button></div></div>
+    <p class="rolenote" id="rolenote" aria-live="polite"></p>
+    <div class="rolepanel" id="rolepanel"></div>
+    <div class="zmob bmob">
+      <div>
+        <h3>On mobile, too</h3>
+        <p>Most house hunters in Nigeria search on their phones, so every page and dashboard has a mobile version.</p>
+        <p>The search card stacks into three full-width fields, saved homes get Buy, Rent and Hotels filters, and agents can check each listing’s views, inquiries and client at a glance before tapping Manage Property.</p>
+      </div>
+      <div class="phones3">
+        <img src="img/bm-home.webp" alt="BrickLane mobile homepage with the search card" loading="lazy" width="600" height="1237">
+        <img src="img/bm-saved.webp" alt="BrickLane mobile saved homes with Buy, Rent and Hotels filters" loading="lazy" width="600" height="1237">
+        <img src="img/bm-agent.webp" alt="BrickLane mobile agent properties with views, inquiries and client" loading="lazy" width="600" height="1237">
+      </div>
+    </div>
+    <blockquote class="quote">“A two-month contract taught me to be ruthless about scope: search, filtering and listing detail first, everything else later.”<small>On working fast</small></blockquote>
+  </div>
+</article>
+<article class="case band" id="billflow">
+  <div class="wrap">
+    <div class="ch">
+      <div><div class="tagrow"><span>Case study 04</span><span class="self">Self-initiated project</span><span>Fintech</span><span>iOS app</span></div><h2>The bill that never surprises you</h2></div>
+      <div><p class="stand">BillFlow is a bill tracking and reminder app for everyday Nigerians juggling electricity, data, subscriptions, insurance and savings. I designed it end to end: brand, onboarding, core screens, insights and a marketing landing page.</p>
+      <div class="meta"><span><b>Role</b> Product Designer (solo)</span><span><b>Type</b> Self-initiated project</span><span><b>Year</b> 2025</span></div></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="BillFlow screens"></div>
+    <div class="rn"><button type="button" id="prev" aria-label="Previous screens">←</button><button type="button" id="next" aria-label="Next screens">→</button></div>
+    <div class="txt">
+      <h4>The problem</h4>
+      <p>Most people don’t forget that they have bills. They forget exactly when each one is due. One overdue notice creates far more stress than the amount deserves, and the usual tools of scattered notes, memory and bank alerts don’t help. The problem was never affordability. It was visibility and control.</p>
+      <h4>The research</h4>
+      <p>I mapped the bills Nigerians actually pay: PHCN electricity, MTN and Airtel data bundles, Netflix and Spotify, insurance premiums, waste collection and savings. Existing finance apps focused on budgeting or banking, not on knowing what’s due next. The emotional pain point wasn’t spending too much. It was being caught off guard.</p>
+      <h4>The design</h4>
+      <p>I started with the information architecture: five core flows covering onboarding, the home dashboard, bill management, insights and payment history. The visual system is a clean blue and white that feels trustworthy without feeling corporate. The home screen went through the most iterations, because it had to put urgent bills first without creating anxiety. Onboarding shows the real product UI inside the phone, so first use matches what was promised.</p>
+      <h4>What I learned</h4>
+      <p>Bill management sits where money, time and anxiety meet. Every decision had to balance clarity with calm, and urgency with reassurance. The most valuable feature came late: Savings Opportunities ended up as the part that sets BillFlow apart.</p>
+    </div>
+    <blockquote class="quote">“Rather than just showing what you owe, BillFlow points out where you could save, so the app shifts from tracking the past to improving what comes next.”<small>On the Savings Opportunities screen</small></blockquote>
+    <div class="decs">
+      <figure><img src="img/dec-status.webp" alt="Bill cards marked overdue and due soon" loading="lazy" width="606" height="660"><h5>Status-coded bill cards</h5><p>Red for overdue, amber for due soon. You can read your situation in seconds.</p></figure>
+      <figure><img src="img/dec-dash.webp" alt="Home dashboard with total due and counters" loading="lazy" width="606" height="660"><h5>Dashboard-first hierarchy</h5><p>Total due, then upcoming, due soon and paid, then the overdue alert.</p></figure>
+      <figure><img src="img/dec-insights.webp" alt="Insights tab with spending breakdown chart" loading="lazy" width="606" height="660"><h5>A dedicated Insights tab</h5><p>A spending breakdown shows where the money goes each month.</p></figure>
+      <figure><img src="img/dec-actions.webp" alt="Bill detail with Mark as paid, Edit and Delete buttons" loading="lazy" width="606" height="660"><h5>Bill detail with clear actions</h5><p>Status and notes up top, with Mark as paid, Edit and Delete.</p></figure>
+    </div>
+    <a class="more" href="https://www.behance.net/gallery/249640867/BillFlow" target="_blank" rel="noopener">Full case study on Behance ↗</a>
+  </div>
+</article>
+
+
+<style>
+#zori{background:var(--navy)}
+#zori .more{background:#4d6cff;color:#fff}
+.dsys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,2.4vw,28px);margin-top:16px;align-items:stretch}
+.chips{background:#fff;color:#161616;border-radius:20px;padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column}
+.chips h4,.ladder h4{font:800 15px var(--d);margin:0 0 16px;letter-spacing:-.01em;color:#161616}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.sw div{display:flex;flex-direction:column;gap:2px}
+.sw i{display:block;height:clamp(110px,13vw,190px);border-radius:14px;background:var(--c);margin-bottom:10px}
+.sw b{font:800 14px var(--d);letter-spacing:-.01em}
+.sw code{font:500 12.5px ui-monospace,monospace;color:#55607a}
+.sw span{font-size:13.5px;color:#4b4b4b;line-height:1.4;margin-top:2px}
+.ladder{background:#fff;color:#111827;border-radius:20px;padding:clamp(16px,2.4vw,28px);font-family:'Geist',system-ui,sans-serif}
+.ladder div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #eef0f5}
+.ladder div:last-child{border:0}
+.ladder small{font:500 12px var(--s);color:#8a93a8}
+.ladder span{line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+@media(max-width:900px){.dsys{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ladder div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;font-size:15px}
+.stats b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--d);color:var(--sun);margin-bottom:8px}
+.zmob{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.phones3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:30px}
+.phones3 img{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.phones3 img:nth-child(1){transform:rotate(-3deg)}.phones3 img:nth-child(3){transform:rotate(3deg)}
+.phones3 img:nth-child(2){transform:translateY(-24px)}
+.zmob h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px}
+.zmob p{font-size:17px;opacity:.92}
+#zori .txt{margin-bottom:8px}
+#bricklane .phones3 img{filter:drop-shadow(0 22px 26px rgba(42,29,20,.3))}
+.bmob{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-bottom:clamp(36px,5vw,64px)}
+@media(max-width:820px){.bmob .phones3{order:-1}}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.zmob{grid-template-columns:minmax(0,1fr)}}
+
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:clamp(36px,5vw,64px)}
+.galhead h3{font-size:clamp(24px,2.6vw,34px)}
+.demo{display:grid;grid-template-columns:180px minmax(0,1fr) 260px;gap:clamp(16px,2vw,24px);align-items:start}
+.dnav{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+.dnav button{display:flex;align-items:center;gap:10px;text-align:left;font:600 15px var(--s);color:#c9d2ff;background:none;border:2px solid transparent;border-radius:14px;padding:10px 14px;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.dnav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.dnav button[aria-selected=true]{background:#4d6cff;color:#fff;border-color:#8ea2ff}
+.dnav b{font:800 12px var(--d);opacity:.7;width:20px}
+.win{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.15)}
+.chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#e9edf8}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#ff5f57;flex:none}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.chrome span{flex:1;text-align:center;font:500 13px var(--s);color:#55607a;background:#fff;border-radius:8px;padding:4px 10px;max-width:360px;margin-inline:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{position:relative;aspect-ratio:1600/1138;background:#f5f7fb;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.screen img{display:none;width:100%;height:auto}
+.screen img.on{display:block;animation:fadein .4s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.znote{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px;position:sticky;top:90px}
+.znote .k{font:600 13px var(--s);color:#9fb4ff}
+.znote h3{font-size:clamp(22px,2vw,28px);margin:8px 0 10px}
+.znote p{font-size:15.5px;margin:0;opacity:.92}
+.znote ul{margin:14px 0 0;padding-left:18px;font-size:15px;opacity:.92}
+.znote li{margin-bottom:6px}
+.demohint{font-size:14px;opacity:.7;margin:14px 0 0}
+.ztwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,64px)}
+.ztwo img{aspect-ratio:1600/1140;object-fit:cover;object-position:top}
+.ztwo.ds{align-items:start}.ztwo.ds img{aspect-ratio:auto;object-fit:fill}
+@media(max-width:1100px){.demo{grid-template-columns:minmax(0,1fr)}.dnav{flex-direction:row;overflow-x:auto;position:static;scrollbar-width:none}.dnav button{white-space:nowrap;flex:none}.znote{position:static}}
+@media(max-width:620px){.ztwo{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+
+<style>
+#journal{background:#e8efff;color:#0f172a}
+#journal .tagrow span{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.35);color:#1e3a8a}
+#journal .tagrow span.live{background:#2563eb;color:#fff;border-color:#2563eb}
+.jcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jcta a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:13px 20px;border-radius:99px;border:2px solid #161616;min-height:48px;text-decoration:none}
+.jcta a.go{background:#2563eb;color:#fff;box-shadow:4px 4px 0 #161616}
+.jcta a.go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #161616}
+.jcta a.alt{background:#fff;color:#161616}
+.jdemo{max-width:1080px;margin:0 auto}
+.jtabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.jtabs button{font:700 14px var(--s);border:2px solid #161616;background:#fff;color:#161616;border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
+.jtabs button[aria-selected=true]{background:#161616;color:#fff}
+.jwin{border:3px solid #161616;border-radius:16px;overflow:hidden;background:#fff;box-shadow:8px 8px 0 #2563eb}
+.jwin .chrome{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:2px solid #161616;background:#f8fafc}
+.jwin .chrome i{width:10px;height:10px;border-radius:99px;background:#d1d5db}
+.jwin .chrome a{margin-left:10px;font:500 13px var(--s);color:#475569;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:4px 12px;text-decoration:none;flex:1;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jwin img{display:none;width:100%;height:auto}
+.jwin img.on{display:block;animation:fadein .35s}
+.jnote{text-align:center;font-size:15px;margin:16px auto 0;max-width:60ch;min-height:2.6em}
+.jphones{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:clamp(14px,3vw,36px);margin:clamp(40px,5vw,64px) 0 0}
+.jphones figure{margin:0}
+.jphones img{width:100%;height:auto;border:3px solid #161616;border-radius:26px;box-shadow:5px 5px 0 #2563eb}
+.jphones figure:nth-child(1){transform:rotate(-2deg)}.jphones figure:nth-child(3){transform:rotate(2deg)}
+.jphones figcaption{text-align:center;font-size:14px;margin-top:12px}
+@media(max-width:620px){.jphones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.jphones img{border-radius:16px;border-width:2px}.jphones figcaption{font-size:12px}.jwin .chrome a{max-width:200px}}
+</style>
+
+
+<style>
+#bricklane{background:var(--sand);color:#2a1d14}
+#bricklane .tagrow span{background:rgba(194,100,60,.12);border-color:rgba(194,100,60,.4)}
+.bg{display:block}
+#bricklane .shot img{border:3px solid #2a1d14;box-shadow:8px 8px 0 var(--terra)}
+#bricklane .quote{background:var(--terra);color:#fff}
+.roles{display:flex;gap:6px;background:rgba(42,29,20,.08);border-radius:99px;padding:5px}
+.roles button{font:700 15px var(--s);border:0;background:none;color:#2a1d14;padding:10px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.roles button[aria-selected=true]{background:var(--terra);color:#fff}
+.rolenote{font-size:17px;max-width:70ch;margin:14px 0 18px}
+.rolepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:start}
+.rolepanel.one{grid-template-columns:minmax(0,1fr);max-width:940px;margin-inline:auto}
+.rolepanel.one figcaption{text-align:center}
+.rolepanel figure{margin:0}
+.rolepanel img{width:100%;border-radius:16px;border:3px solid #2a1d14;box-shadow:0 8px 0 var(--terra);animation:fadein .4s}
+.rolepanel figcaption{font-size:14px;margin-top:12px}
+.rolepanel figcaption b{font-weight:700}
+@media(max-width:820px){.rolepanel{grid-template-columns:minmax(0,1fr)}.galhead{flex-wrap:wrap}}
+
+.deckwrap{min-width:0;max-width:940px;margin:0 auto;padding-top:64px}
+.deckwrap .deckbar,.deckwrap .dcap{text-align:center;justify-content:center;gap:18px}
+@media(max-width:620px){.deckwrap{padding-top:44px}}
+.deck{position:relative;display:block;width:100%;aspect-ratio:1400/1077;border:0;padding:0;background:none;cursor:pointer;margin-top:22px;-webkit-tap-highlight-color:transparent}
+.deck .card{position:absolute;inset:0;transform-origin:50% 0;border-radius:18px;border:3px solid #2a1d14;overflow:hidden;background:#fff;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,box-shadow .3s;will-change:transform}
+.deck .card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.deck .card.out{transform:translate(-30%,40px) rotate(-10deg)!important;opacity:0}
+.deck:hover .card[data-i="1"]{transform:translateY(-30px) scale(.95)!important}
+.deck:hover .card[data-i="2"]{transform:translateY(-56px) scale(.9)!important}
+.deck:hover .card[data-i="3"]{transform:translateY(-80px) scale(.85)!important}
+.hint{position:absolute;z-index:20;right:14px;bottom:14px;background:#161616;color:#fff;font:700 14px var(--s);padding:9px 16px;border-radius:99px;box-shadow:3px 3px 0 var(--terra);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.deck:hover .hint,.deck:focus-visible .hint{opacity:1;transform:none}
+@media(hover:none){.hint{opacity:1;transform:none}}
+.deckbar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:700 14px var(--s)}
+.dots{display:flex;gap:6px}
+.dots button{width:12px;height:12px;border-radius:99px;border:2px solid #2a1d14;background:none;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:30px;background:var(--terra);border-color:var(--terra)}
+.dcap{font-size:14px;margin:8px 0 0;min-height:3em}
+.dcap b{font-weight:700}
+.mob{display:grid;grid-template-columns:repeat(2,minmax(0,220px)) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center;margin-top:20px}
+.mob img{border-radius:24px;border:3px solid #2a1d14;box-shadow:5px 5px 0 var(--terra)}
+.mob figure:nth-child(1){transform:rotate(-2deg)}.mob figure:nth-child(2){transform:rotate(2deg)}
+.mobnote{font-size:17px;max-width:36ch;margin:0}
+@media(max-width:820px){.mob{grid-template-columns:repeat(2,minmax(0,1fr))}.mobnote{grid-column:1/-1}}
+
+
+@media(max-width:820px){.bg{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+
+<style>
+#nda{background:#c8f0dc;color:#161616}
+#nda .sh p{color:#2f3b34}
+.ndag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.ndag article{background:#fff;border:3px solid #161616;border-radius:26px;padding:12px 12px 22px;box-shadow:6px 6px 0 #161616;display:flex;flex-direction:column}
+.red{position:relative;aspect-ratio:4/3;border-radius:16px;background:#f3f5f4;overflow:hidden;display:grid;grid-template-columns:22% 1fr;gap:8px;padding:12px}
+.red .sb{background:#dfe5e2;border-radius:8px}
+.red .mn{display:grid;grid-template-rows:auto auto 1fr;gap:8px}
+.red .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.red .kp i,.red .ln i{display:block;background:#dfe5e2;border-radius:6px}
+.red .kp i{height:34px}
+.red .ch{border-radius:8px;height:46px;background:repeating-linear-gradient(90deg,#cfd8d3 0 10px,transparent 10px 16px)}
+.red .ln{display:grid;gap:6px;align-content:start}
+.red .ln i{height:10px}
+.red .ln i:nth-child(2n){width:80%}
+.red::after{content:"";position:absolute;inset:0;backdrop-filter:blur(2px)}
+.red b{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:800 clamp(16px,1.6vw,20px) var(--d);letter-spacing:.06em;border:3px solid #161616;background:var(--sun);padding:8px 16px;border-radius:10px;white-space:nowrap}
+.ndag .k{align-self:flex-start;font:600 13px var(--s);padding:3px 10px;border-radius:99px;margin:14px 6px 6px;background:#161616;color:#fff}
+.ndag h3{font-size:24px;margin:0 6px}
+.ndag .when{font-size:14px;font-weight:600;margin:4px 6px 8px;color:#3d3d3d}
+.ndag p{font-size:15px;color:#3d3d3d;margin:0 6px 12px}
+.ndag ul{list-style:none;padding:0;margin:auto 6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.ndag li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#eef3f0;border:1px solid #d5ddd8}
+.ndanote{margin:clamp(24px,3vw,36px) 0 0;font-size:17px}
+.ndanote a{font-weight:700;color:#161616;text-underline-offset:4px}
+@media(max-width:860px){.ndag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ndag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="nda">
+  <div class="wrap">
+    <div class="sh"><div><span class="chip" style="background:#161616;color:#fff">Under NDA</span><h2 style="margin-top:16px">Behind the dashboards</h2></div><p>My most recent work is admin and operations platforms for fintech and marketplace teams. The screens are confidential, but here’s what I designed.</p></div>
+    <div class="ndag" id="ndag"></div>
+    <p class="ndanote">Happy to walk through these on a call. <a href="#contact">Get in touch</a></p>
+  </div>
+</section>
+
+<style>
+.sh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sh h2{font-size:clamp(32px,4.2vw,58px)}
+.sh p{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);margin:0}
+@media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}}
+.wg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.wg a{grid-column:span 2;text-decoration:none;border-radius:26px;padding:14px 14px 20px;transition:transform .25s;color:#161616}
+.wg a{grid-column:span 3}
+.wg a:hover{transform:translateY(-6px) rotate(-.6deg)}
+.wg img{width:100%;aspect-ratio:1294/924;object-fit:cover;object-position:top;border-radius:16px;background:#fff}
+.wg h3{font-size:clamp(20px,1.9vw,26px);margin:16px 6px 4px}
+.wg p{font-size:15px;margin:0 6px;color:#3d3d3d}
+@media(max-width:820px){.wg a,.wg a{grid-column:span 3}}
+@media(max-width:520px){.wg a,.wg a:nth-child(-n+2){grid-column:1/-1}}
+</style>
+<section class="band" id="web">
+  <div class="wrap">
+    <div class="sh"><div><span class="chip" style="background:var(--hot);color:#fff">Websites &amp; landing pages</span><h2 style="margin-top:16px">Four websites, four moods</h2></div><p>Brand and product sites, each built around one job: get a visitor from curiosity to trust to action. Calm for a spa, energetic for an AI tool, warm for a learning platform.</p></div>
+    <div class="wg" id="wg"></div>
+  </div>
+</section>
+
+<style>
+#apps{background:var(--sun);color:#161616}
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.ag figure{margin:0;background:#fff;border:3px solid #161616;border-radius:26px;padding:12px 12px 20px;box-shadow:6px 6px 0 #161616;transition:transform .25s}
+.ag figure:nth-child(3n+1){transform:rotate(-1.2deg)}
+.ag figure:nth-child(3n+3){transform:rotate(1.2deg)}
+.ag figure:hover{transform:rotate(0) translateY(-6px)}
+.ag img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#f2f2f2}
+.ag .k{display:inline-block;font:600 13px var(--s);padding:3px 10px;border-radius:99px;margin:14px 6px 6px}
+.ag h3{font-size:24px;margin:0 6px}
+.ag p{font-size:15px;color:#3d3d3d;margin:6px 6px 10px}
+.ag a{font-weight:700;font-size:14px;margin:0 6px;text-underline-offset:4px}
+#apps .sh p{color:#3d3d3d}
+@media(max-width:860px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="apps">
+  <div class="wrap">
+    <div class="sh"><div><span class="chip">Early work</span><h2 style="margin-top:16px">Where I started</h2></div><p>The first apps I designed while learning product design. I keep them here because they show how far my process has come, from polishing single screens to designing whole products.</p></div>
+    <div class="ag" id="ag"></div>
+  </div>
+</section>
+
+<style>
+#about{background:var(--pink);color:#161616}
+.abg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.abg h2{font-size:clamp(32px,3.9vw,54px);margin:16px 0 20px}
+.abg .side p{font-size:17px}
+.traits{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.traits span{font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px;border:2px solid #161616;background:#fff}
+.traits span:nth-child(2){background:var(--sun)}.traits span:nth-child(3){background:var(--mint)}.traits span:nth-child(4){background:var(--lilac)}
+.chat{display:grid;gap:14px}
+.q{justify-self:end;max-width:80%;background:#161616;color:#fff;font-weight:600;padding:12px 18px;border-radius:22px 22px 6px 22px}
+.a{max-width:92%;background:#fff;padding:16px 20px;border-radius:22px 22px 22px 6px;font-size:16px;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.a .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.a .tools span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--lilac)}
+@media(max-width:820px){.abg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap abg">
+    <div class="side">
+      <span class="chip">About me</span>
+      <h2>Great products start with better questions.</h2>
+      <p>I’m Blessing, a product designer who enjoys turning complexity into experiences that feel simple, intuitive and genuinely useful.</p>
+      <div class="traits"><span>User-first</span><span>Detail-obsessed</span><span>Collaborative</span><span>Curious</span><span>AI-fluent</span></div>
+    </div>
+    <div class="chat">
+      <div class="q">Where does a project start for you?</div>
+      <div class="a">Long before the interface. It starts with understanding people, asking better questions and making thoughtful decisions that create value for both users and the business. I’m naturally curious about why some products feel effortless while others create friction, and that curiosity shapes every project.</div>
+      <div class="q">What kind of work have you done?</div>
+      <div class="a">Products across fintech, SaaS, real estate and service marketplaces, from remittance and payments admin platforms to role-based marketplace tools. I’ve gone from intern to team lead, led the rollout of a multi-product design system, run usability audits, and taken on contracts for fintech, real estate and immigration products.</div>
+      <div class="q">How do you use AI?</div>
+      <div class="a">Intentionally. I use it to speed up research, structure information, explore design directions, refine UX writing and prototype quickly. The thinking behind every product stays my own.<div class="tools"><span>Figma</span><span>Figma AI</span><span>Claude</span><span>ChatGPT</span><span>Lovable</span><span>Antigravity</span></div></div>
+      <div class="q">Are you open to full-time roles?</div>
+      <div class="a">Yes. I’m open to full-time roles, contracts and freelance work, remote or in Nigeria.</div>
+      <div class="q">Do you work with teams outside Nigeria?</div>
+      <div class="a">Yes. My roles at Votlax and VisaMatch UK were both remote, working with UK-based teams.</div>
+      <div class="q">And outside the brief?</div>
+      <div class="a">At the end of the day, I just enjoy building products that make life a little easier for the people who use them.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jobs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:22px 24px;border-radius:24px;background:var(--card);border:2px solid var(--line);transition:border-color .2s}
+.jobs li:hover{border-color:var(--ink)}
+.jobs h3{font-size:clamp(19px,1.8vw,24px)}
+.jobs .co{font-weight:600;font-size:15px;margin-top:4px}
+.jobs .dt{font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;align-self:start;color:#161616}
+.jobs p{grid-column:1/-1;margin:8px 0 0;color:var(--ink2);font-size:15px;max-width:72ch}
+@media(max-width:520px){.jobs li{grid-template-columns:minmax(0,1fr)}.jobs .dt{justify-self:start}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sh"><div><span class="chip" style="background:var(--blue);color:#fff">Experience</span><h2 style="margin-top:16px">Where I’ve worked</h2></div><p>Over a year and a half of product design across fintech, SaaS, real estate and marketplaces, growing from intern to team lead and taking on independent contracts along the way.</p></div>
+    <ol class="jobs" id="jobs"></ol>
+  </div>
+</section>
+
+<style>
+#contact{background:#161616;color:#fff;overflow:hidden}
+#contact h2{font-size:clamp(40px,6.8vw,104px);line-height:.95}
+#contact h2 span{color:var(--sun)}
+#contact h2 em{font-style:normal;color:var(--pink)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:clamp(28px,4vw,48px);align-items:end}
+.cg p{font-size:18px;opacity:.85;max-width:44ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta a,.cta button{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;font:700 15px var(--s);text-decoration:none;border:2px solid #fff;background:none;color:#fff;cursor:pointer;transition:transform .2s}
+.cta a:hover,.cta button:hover{transform:translateY(-3px) rotate(-1deg)}
+.cta .y{background:var(--sun);color:#161616;border-color:var(--sun)}
+.cta .p{background:var(--pink);color:#161616;border-color:var(--pink)}
+.mail{font-size:15px;opacity:.7;margin-top:14px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;opacity:.55;border-top:1px solid #333;margin-top:clamp(48px,7vw,90px);padding-top:16px}
+@media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}}
+
+/* worked with + micro-interactions */
+.worked{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.worked span{font:600 12px var(--s);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.worked ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.worked li{font:800 14px var(--d);letter-spacing:-.01em;padding:7px 12px;border:2px solid #161616;border-radius:10px;background:rgba(255,255,255,.55);transition:transform .2s,background .2s}
+.worked li:hover{transform:translateY(-3px) rotate(-2deg);background:#fff}
+.btn{box-shadow:0 0 0 #161616;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 #161616}
+.btn:active{transform:translate(0,0);box-shadow:0 0 0 #161616}
+.hero h1 span{background-size:0 100%;background-repeat:no-repeat;animation:mark 1s .4s cubic-bezier(.6,0,.2,1) both}
+@keyframes mark{to{background-size:100% 100%}}
+.stk{cursor:grab;touch-action:none;user-select:none}
+.stk.drag{cursor:grabbing;transition:none;box-shadow:6px 6px 0 #161616;z-index:5}
+.badge{transition:transform .6s}
+.ph:hover .badge{transform:rotate(200deg)}
+.y2{background:#fff;color:#161616}
+@media (prefers-reduced-motion:reduce){.hero h1 span{animation:none;background-size:100% 100%}.ph:hover .badge{transform:none}}
+
+/* ask-me chat */
+.askwrap{margin-top:10px;display:grid;justify-items:end;gap:10px;justify-self:stretch}
+.askwrap .lbl{font:600 12px var(--s);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.chips2{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.chips2 button,.chips2 a{font:700 15px var(--s);border:2px solid #161616;background:#fff;color:#161616;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:transform .15s,box-shadow .15s,background .15s}
+.chips2 button:hover,.chips2 a:hover{transform:translate(-2px,-2px);box-shadow:2px 2px 0 #161616;background:var(--sun)}
+.chat .pop{animation:pop .35s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:5px;align-items:center;background:#fff;padding:16px 20px;border-radius:22px 22px 22px 6px;justify-self:start;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.typing i{width:8px;height:8px;border-radius:99px;background:#161616;opacity:.35;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.chat .pop,.typing i{animation:none}}
+
+.rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .25s ease}
+.rv.in{opacity:1;translate:none}
+.wg a,.ag figure{transition:transform .25s ease}
+.totop{position:fixed;right:20px;bottom:20px;z-index:45;width:52px;height:52px;border-radius:99px;background:var(--sun);color:#161616;border:2px solid #161616;display:grid;place-items:center;font:800 20px var(--d);text-decoration:none;box-shadow:3px 3px 0 #161616;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:820px){.totop{display:none}}
+.totop:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #161616}
+
+/* sticker note board */
+.board{margin-top:clamp(48px,6vw,80px);background:var(--sand);color:#161616;border-radius:32px;padding:clamp(22px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;position:relative}
+.board .bh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.board .bh h3{font:700 clamp(22px,2.4vw,32px)/1.1 var(--d);margin:0}
+.board .bh p{margin:0;font:500 15px/1.5 var(--s);color:#4b4b4b;max-width:360px}
+.tray .g{margin-bottom:20px}.tray .g:last-child{margin-bottom:0}
+.tray .gl{font:600 12px var(--s);letter-spacing:.08em;text-transform:uppercase;color:#6b5f55;margin-bottom:10px}
+.tray .gs{display:flex;flex-wrap:wrap;gap:10px;min-height:42px}
+.sk{font:700 14px var(--s);padding:9px 15px;border-radius:99px;border:2px solid #161616;background:#fff;color:#161616;box-shadow:3px 3px 0 #161616;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:transform .2s,box-shadow .2s,opacity .2s}
+.sk:hover{transform:translateY(-2px) rotate(-2deg)}
+.sk:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sk.drag{cursor:grabbing;transition:none;z-index:20;box-shadow:7px 7px 0 #161616}
+.sk.c1{background:var(--sun)}.sk.c2{background:var(--mint)}.sk.c3{background:var(--pink)}.sk.c4{background:var(--lilac)}
+.sk.land{animation:land .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{from{scale:1.25}to{scale:1}}
+.note{background:#fffdf8;border:2px solid #161616;border-radius:22px;box-shadow:6px 6px 0 #161616;padding:clamp(20px,2.6vw,30px);rotate:1.2deg;transition:rotate .3s,box-shadow .2s}
+.note.over{rotate:0deg;box-shadow:10px 10px 0 var(--hot)}
+.note .hi{font:700 22px var(--d);margin:0 0 4px}
+.note .sub{margin:0 0 16px;font:500 14px var(--s);color:#6b6b6b}
+.picked{min-height:150px;border:2px dashed #cfc6ba;border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;position:relative;transition:border-color .2s,background .2s}
+.note.over .picked{border-color:var(--hot);background:#fff4f7}
+.picked:empty::before{content:"Drop stickers here, or tap them";position:absolute;inset:0;display:grid;place-items:center;font:500 14px var(--s);color:#9a9086;text-align:center;padding:10px}
+.picked .sk:nth-child(3n+1){rotate:-3deg}.picked .sk:nth-child(3n+2){rotate:2deg}.picked .sk:nth-child(3n){rotate:-1deg}
+.nf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.nf .clr{background:none;border:0;font:600 14px var(--s);color:#6b6b6b;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.nf .clr[hidden]{display:none}
+.send{display:inline-flex;align-items:center;gap:8px;background:#161616;color:#fff;border:2px solid #161616;border-radius:99px;padding:12px 22px;font:700 15px var(--s);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s;margin-left:auto}
+.send:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--hot)}
+.send.off{opacity:.35;pointer-events:none}
+@media(max-width:820px){.board{grid-template-columns:1fr}.note{rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.sk.land{animation:none}.note,.sk{transition:none}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <span class="chip" style="background:var(--mint);color:#161616">Let’s talk</span>
+    <h2 style="margin-top:18px">Got a product? <span>Let’s make it</span> <em>lovely.</em></h2>
+    <div class="cg">
+      <p>I’m open to full-time roles, contracts and freelance work, remote or in Nigeria. Whether you’re hiring or just want to swap ideas, I’d love to hear from you.</p>
+      <div>
+        <div class="cta">
+          <a class="y" href="mailto:fayokebg@gmail.com?subject=Hello%20Blessing">Email me</a>
+          <a class="y2" href="https://cal.com/blessing-garuba-cknzyc/30min" target="_blank" rel="noopener">Book a call ↗</a>
+          <button type="button" class="p" id="copy">Copy email</button>
+          <a href="https://www.linkedin.com/in/blessing-garuba/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.behance.net/blessing_garuba" target="_blank" rel="noopener">Behance ↗</a>
+          <a href="cv/Blessing-Garuba-CV.pdf" target="_blank" rel="noopener">View CV ↗</a>
+        </div>
+        <div class="mail">fayokebg@gmail.com</div>
+      </div>
+    </div>
+    <div class="board" id="board">
+      <div class="bh"><h3>Or leave me a sticker note</h3><p>Drag stickers onto the note (or just tap them), then send it my way.</p></div>
+      <div class="tray" id="tray">
+        <div class="g"><div class="gl">I’m reaching out about</div><div class="gs" data-g="a">
+          <button type="button" class="sk c1" data-g="a">A full-time role</button><button type="button" class="sk c1" data-g="a">A contract</button><button type="button" class="sk c1" data-g="a">A freelance project</button><button type="button" class="sk c1" data-g="a">Just saying hi</button></div></div>
+        <div class="g"><div class="gl">It’s for</div><div class="gs" data-g="b">
+          <button type="button" class="sk c2" data-g="b">A fintech product</button><button type="button" class="sk c2" data-g="b">A SaaS tool</button><button type="button" class="sk c2" data-g="b">Real estate</button><button type="button" class="sk c3" data-g="b">A website</button><button type="button" class="sk c3" data-g="b">A mobile app</button><button type="button" class="sk c3" data-g="b">A design system</button></div></div>
+        <div class="g"><div class="gl">Timing</div><div class="gs" data-g="c">
+          <button type="button" class="sk c4" data-g="c">ASAP</button><button type="button" class="sk c4" data-g="c">This month</button><button type="button" class="sk c4" data-g="c">No rush</button></div></div>
+      </div>
+      <div class="note" id="note">
+        <p class="hi">Hi Blessing,</p>
+        <p class="sub">Here’s what I’d love to talk about:</p>
+        <div class="picked" id="picked" aria-live="polite"></div>
+        <div class="nf"><button type="button" class="clr" id="clr" hidden>Start over</button><a class="send off" id="send" href="mailto:fayokebg@gmail.com" aria-disabled="true">Send note →</a></div>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Blessing Garuba</span><span>Product Designer · Nigeria</span></div>
+  </div>
+</section>
+
+<script>
+{
+const strip=['bf-home','zx-landing','spa-page','jr-home','nomivo','bf-insights','bd-hero','car','edulink','dashboard','bf-savings','datapivot'];
+document.getElementById('track').innerHTML=[...strip,...strip].map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join('');
+
+const screens=[['bf-onboard','Onboarding'],['bf-home','Home dashboard'],['bf-bills','Bills list'],['bf-detail','Bill detail'],['bf-insights','Insights'],['bf-savings','Savings opportunities'],['bf-history','Payment history'],['bf-payment','Payment details'],['bf-settings','Settings']];
+document.getElementById('reel').innerHTML=screens.map(s=>`<figure><img src="img/${s[0]}.webp" alt="BillFlow ${s[1].toLowerCase()} screen" loading="lazy" width="520" height="1075"><figcaption>${s[1]}</figcaption></figure>`).join('');
+
+const web=[
+ ['spa-page','#dfe7d5','Tranquility Springs Spa','A landing page that leads visitors from discovery to trust to booking, with the Book button never far away.','https://www.behance.net/gallery/245433141/Tranquility-Springs-Spa'],
+ ['nomivo','#bfe8d2','Nomivo','A home for remote creatives to connect, stay productive and keep balance.','https://www.behance.net/gallery/237037719/Nomivo-Where-Remote-Work-Meets-Connection'],
+ ['edulink','#d9d2ff','EduLink','An AI-powered learning platform that matches learners with paths and mentors.','https://www.behance.net/gallery/236607471/EduLink-AI-Powered-Learning-Platform'],
+ ['datapivot','#cfe3ff','DataPivot','A landing page for an AI analytics tool that turns customer data into sales.','https://www.behance.net/gallery/236167459/DataPivot-AI-Analytics-Landing-Page-Design']
+];
+document.getElementById('wg').innerHTML=web.map(w=>`<a href="${w[4]}" target="_blank" rel="noopener" style="background:${w[1]}"><img src="img/${w[0]}.webp" alt="${w[2]} website design" loading="lazy" width="1294" height="924"><h3>${w[2]}</h3><p>${w[3]}</p></a>`).join('');
+
+const apps=[
+ ['car','#ffd2b8','Car rental app','PreRent','A premium car rental app with home delivery: browse by category, pick a car, pay in a few taps. My most-viewed project on Behance.','https://www.behance.net/gallery/224107769/Car-Rental-App'],
+ ['food','#ffc9c9','Food ordering app','Tastify','Meals, snacks and drinks around Lagos, with add-ons and clear naira prices on every dish.','https://www.behance.net/gallery/224107429/Food-App'],
+ ['dashboard','#bfe8d2','Tablet dashboard','Healthcare Hub','Appointments, prescriptions and health stats like heart rate and test results in one view.','https://www.behance.net/gallery/224107643/Dashboard'],
+ ['local','#cfe3ff','UX case study, 4 weeks','Get Pesin','Finding trusted service providers nearby and supporting local businesses. Designed with Awoyemi Titilayo.','https://www.behance.net/gallery/226021269/A-full-case-study-of-a-local-business'],
+ ['lightdark','#d9d2ff','UI concept','Light vs dark','A game discovery app designed in both themes, to show how one system holds up in light and dark.','https://www.behance.net/gallery/227650293/Light-vs-Dark-Mode-UI-Concept'],
+ ['zx-overview','#ffd84d','Today','Where I am now','From these first apps to full products with design systems, role-based dashboards and a live editorial site.','#work']
+];
+document.getElementById('ag').innerHTML=apps.map(a=>`<figure><img src="img/${a[0]}.webp" alt="${a[3]} design" loading="lazy" width="1294" height="924" ${a[0]==='zx-overview'?'style="object-position:top left"':''}><span class="k" style="background:${a[1]}">${a[2]}</span><h3>${a[3]}</h3><p>${a[4]}</p><a href="${a[5]}" ${a[5][0]==='#'?'':'target="_blank" rel="noopener"'}>${a[5][0]==='#'?'Back to my case studies ↑':'View on Behance ↗'}</a></figure>`).join('');
+
+const nda=[
+ ['Fintech · Remittance','VeloqPay','Nov 2026 · Contract','An admin platform for running US-to-Nigeria remittances, from customer accounts and identity checks to wallets and payouts.',['Transaction monitoring','KYC & compliance','Failed payout recovery','Account restrictions']],
+ ['Marketplace · Operations','Solvra','Feb – May 2026 · Contract','Role-based admin tools for a home-services marketplace, used by four levels of staff from super admins to operations agents.',['Provider approvals','Bookings','Disputes','Payout oversight']],
+ ['Fintech · Admin','TrustPay','Jan – Feb 2026 · Contract','A fintech admin dashboard covering users, KYC, transactions, crypto wallets, gift cards, bill payments and flight ticketing.',['Verification review','Fraud monitoring','Reporting','Audit logs']]
+];
+const redact='<div class="red" aria-hidden="true"><div class="sb"></div><div class="mn"><div class="kp"><i></i><i></i><i></i></div><div class="ch"></div><div class="ln"><i></i><i></i><i></i><i></i><i></i></div></div><b>UNDER NDA</b></div>';
+document.getElementById('ndag').innerHTML=nda.map(n=>`<article>${redact}<span class="k">${n[0]}</span><h3>${n[1]}</h3><div class="when">${n[2]}</div><p>${n[3]}</p><ul>${n[4].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+const jobs=[
+ ['Product Designer','VeloqPay · Remote, Nigeria · Contract','Nov 2026','#bfe0ff','Designed an admin platform for US-to-Nigeria remittance operations, from accounts, identity checks and compliance to wallets and payouts, with dashboards for monitoring transfers and resolving failed payouts.'],
+ ['Product Designer','Solvra · Remote, Nigeria · Contract','Feb – May 2026','#c8f0dc','Designed role-based admin tools for a home-services marketplace, covering providers, bookings, verification, disputes and payouts for four levels of staff.'],
+ ['Product Designer &amp; Team Lead','Votlax · Remote, UK','Aug 2025 – Jun 2026','#ffd84d','Led the rollout of a multi-product design system, designed flows and interfaces for web products including business dashboards, ran usability testing, and worked closely with product managers and engineers.'],
+ ['Product Designer','TrustPay · Remote, Nigeria · Contract','Jan – Feb 2026','#ffd6a8','Designed a fintech admin dashboard spanning users, KYC, transactions, crypto wallets, gift cards, bill payments and flights, with fraud monitoring, reporting and audit logs.'],
+ ['Product / UX Designer','BrickLane · Ebonyi, Nigeria · Contract','Jan – Feb 2026','#f1dcc8','Designed user journeys, navigation and search for BrickLane, a real estate platform, improving clarity and trust across key flows.'],
+ ['UX Auditor / Product Analyst','UX Design Arena · Remote','Jul 2025 – Jan 2026','#bfe8d2','Ran usability audits on web platforms and turned findings into prioritised, actionable recommendations.'],
+ ['Product Design Intern','Votlax · Remote, UK','May – Jul 2025','#d9d2ff','Supported a product redesign through research, wireframing, prototyping and usability testing.'],
+ ['Web Designer','VisaMatch UK · Remote · Contract','May 2025','#f6b8c8','Redesigned the site’s structure, typography and responsiveness, applying accessibility and SEO best practices.']
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<li><div><h3>${j[0]}</h3><div class="co">${j[1]}</div></div><span class="dt" style="background:${j[3]}">${j[2]}</span><p>${j[4]}</p></li>`).join('');
+
+const reel=document.getElementById('reel');
+const step=d=>{const f=reel.querySelector('figure');reel.scrollBy({left:d*((f?f.offsetWidth:220)+18)*2,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+document.querySelectorAll('.galnav button').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById(b.dataset.g);const f=g.querySelector('figure');g.scrollBy({left:+b.dataset.d*((f?f.offsetWidth:600)+18),behavior:'smooth'})}));
+
+const deckEl=document.getElementById('deck');
+const pages=[
+ ['bd-hero','The homepage.','Search leads: location, property type and budget, in the order people think about them.'],
+ ['bd-home','New listings.','Verified homes up front, with Buy, Rent and Hotels one tap apart.'],
+ ['bd-buy','Buy.','Filters on the left, verified listings on the right, with beds, baths, size and price on every card.'],
+ ['bd-rent','Rent.','The same pattern for rentals, plus furnishing filters and yearly prices.'],
+ ['bd-hotels','Hotels.','Ratings, amenities and nightly prices for short stays.'],
+ ['bd-agents','Agents.','Compare verified agents by rating, response rate and area, then call or message them.'],
+ ['bd-property','Property detail.','Photos, key facts and a contact-agent form side by side.'],
+ ['bd-sell','Sell.','A simple four-step path from submitting a property to closing the deal.']
+];
+let order=pages.map((_,i)=>i),busy=false;
+pages.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.dataset.p=i;c.innerHTML=`<img src="img/${p[0]}.webp" alt="BrickLane ${p[1].replace('.','').toLowerCase()}" loading="lazy">`;deckEl.appendChild(c)});
+const dotsEl=document.getElementById('dots');
+dotsEl.innerHTML=pages.map((p,i)=>`<button type="button" aria-label="Show ${p[1].replace('.','')}" data-to="${i}"></button>`).join('');
+const layout=()=>{order.forEach((pi,pos)=>{const c=deckEl.querySelector(`.card[data-p="${pi}"]`);c.dataset.i=pos;c.style.zIndex=10-pos;const k=Math.min(pos,3);c.style.opacity=pos>3?0:1;c.style.transform=pos?`translateY(${-k*16}px) scale(${1-k*.04})`:'none';c.style.boxShadow=pos?'none':'0 10px 0 #c2643c'});
+ const cur=order[0];document.getElementById('dcount').textContent=`${cur+1} of ${pages.length}`;
+ document.getElementById('dcap').innerHTML=`<b>${pages[cur][1]}</b> ${pages[cur][2]}`;
+ dotsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===cur))};
+const next=()=>{if(busy)return;busy=true;const front=deckEl.querySelector(`.card[data-p="${order[0]}"]`);front.classList.add('out');
+ setTimeout(()=>{front.classList.remove('out');order.push(order.shift());layout();busy=false},380)};
+const prev=()=>{order.unshift(order.pop());layout()};
+const goTo=t=>{let g=0;while(order[0]!==t&&g++<9)order.push(order.shift());layout()};
+deckEl.addEventListener('click',next);
+deckEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next()}if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+dotsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.to)});
+let sx=null;deckEl.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+deckEl.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(dx>40){e.preventDefault();prev()}sx=null});
+layout();
+
+const zp=[
+ ['zx-overview','Overview','overview','Business health at a glance','Revenue, pending orders, customers and low-stock items open the day, all in naira.',['Stock alerts sit beside revenue, so problems show up next to the numbers they affect','Recent orders and top products below, for the next step']],
+ ['zx-transactions','Transactions','transactions','Every naira, every channel','Sales from the website, WhatsApp, Instagram and the physical store land in one ledger.',['Destinations Nigerian retailers actually use: Paystack, OPay, Moniepoint, GTBank and the cash drawer','Pending verification and failed payments are counted up top, so nothing slips']],
+ ['zx-orders','Orders','orders','Every order, by status','Totals for completed, processing, pending and cancelled orders come first, then one table to act from.',['Status filters as quick tabs, not a dropdown','Assignee column, so teams know who owns each order']],
+ ['zx-inventory','Inventory','inventory','Stock that asks for action','A warning banner counts what needs attention before you scan a single row.',['Stock bars turn amber and red as items near their reorder point','Reorder levels sit next to stock, so decisions take seconds']],
+ ['zx-product','Product detail','inventory/wh-001','One product, the full picture','Stock, reorder point, unit price and total value sit up top, with a stock health score beside them.',['Quick stock updates with a single field, like +10 or −2','Stock history shows every sale, restock and adjustment']],
+ ['zx-deliveries','Deliveries','deliveries','Every delivery, every courier','Delivered, scheduled, in transit and failed counts lead, then a table with courier and ETA.',['Couriers like GIG Logistics and DHL Nigeria, or Unassigned at a glance','Failed deliveries are flagged in red so they get followed up']],
+ ['zx-delivery-detail','Delivery tracking','deliveries/del-001','From order to doorstep','A tracking timeline follows each delivery from order placed to received.',['Order, customer, courier and ETA in four cards up top','Proof of delivery with a photo and time, for fewer disputes']],
+ ['zx-customers','Customers','customers','A directory that sells','Every customer with location, order count and total spend, for retailers who sell across Nigeria.',['Lagos to Kano in one list, searchable by name','Lifetime spend shows who your best customers are']],
+ ['zx-analytics','Analytics','analytics','A morning briefing, then the charts','A plain-language summary and a business health score come before any graph.',['Channels show where customers come from: direct, Instagram, WhatsApp, referral','Priority actions turn the numbers into a to-do list']],
+ ['zx-team','Team','team','The right access for every role','Owners invite staff and give each person a role, from finance to logistics.',['Colour-coded roles: Owner, Administrator, Finance, Sales, Inventory and Logistics','Tabs for members, roles and permissions, and team activity']]
+];
+const znav=document.getElementById('znav'),zscr=document.getElementById('zscreen'),znote=document.getElementById('znote'),zurl=document.getElementById('zurl');
+zscr.innerHTML=zp.map((z,i)=>`<img src="img/${z[0]}.webp" alt="Zori ${z[1]} page" width="1600" height="1138">`).join('');
+znav.innerHTML=zp.map((z,i)=>`<button type="button" role="tab" id="zt${i}" aria-selected="false"><b>${String(i+1).padStart(2,'0')}</b>${z[1]}</button>`).join('');
+const zshow=i=>{const z=zp[i];zscr.scrollTop=0;zscr.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===i));
+ znav.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ zurl.textContent='app.zori.ng/'+z[2];
+ znote.innerHTML=`<div class="k">${i+1} of ${zp.length} · ${z[1]}</div><h3>${z[3]}</h3><p>${z[4]}</p><ul>${z[5].map(x=>`<li>${x}</li>`).join('')}</ul>`};
+znav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)zshow([...znav.children].indexOf(b))});
+znav.addEventListener('keydown',e=>{const cur=[...znav.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=null;
+ if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(cur+1)%zp.length;if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(cur-1+zp.length)%zp.length;
+ if(n!==null){e.preventDefault();zshow(n);znav.children[n].focus()}});
+zscr.addEventListener('click',()=>{const cur=[...znav.children].findIndex(b=>b.getAttribute('aria-selected')==='true');zshow((cur+1)%zp.length)});
+zscr.style.cursor='pointer';
+zshow(0);
+
+const roles=[
+ ['Buyers keep track of everything in one place: saved homes, messages with agents, scheduled inspections and notifications.',[['bx-buyer','Buyer overview.','Upcoming inspections, recently saved homes and recent messages, with a clear next step at the bottom.']]],
+ ['Sellers see how each listing is performing and who is asking about it.',[['bx-seller','Seller overview.','Active, pending review and sold listings, top performers and buyer messages.'],['bx-seller-analytics','Seller analytics.','Views and inquiries over the week, listings by type and the most viewed, most inquired and fastest-selling homes.']]],
+ ['Agents run their day from one hub: clients, properties, appointments and commission.',[['bx-agent','Agent overview.','Properties under management, recent messages and today’s appointments.'],['bx-agent-analytics','Agent analytics.','Monthly commission, deals closed and the KPIs agents care about.']]]
+];
+const rolesEl=document.getElementById('roles'),rp=document.getElementById('rolepanel'),rn=document.getElementById('rolenote');
+const showRole=i=>{rolesEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ rn.textContent=roles[i][0];rp.classList.toggle('one',roles[i][1].length===1);
+ rp.innerHTML=roles[i][1].map(f=>`<figure><img src="img/${f[0]}.webp" alt="BrickLane ${f[1].replace('.','').toLowerCase()}" loading="lazy" width="1200" height="1200"><figcaption><b>${f[1]}</b> ${f[2]}</figcaption></figure>`).join('')};
+rolesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRole(+b.dataset.r)});
+showRole(0);
+
+const copyBtn=document.getElementById('copy');
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('fayokebg@gmail.com');copyBtn.textContent='Copied!'}catch(e){copyBtn.textContent='fayokebg@gmail.com'}setTimeout(()=>copyBtn.textContent='Copy email',2200)});
+
+const mb=document.getElementById('menubtn'),mm=document.getElementById('mmenu');
+const setMenu=o=>{mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+mb.addEventListener('click',e=>{e.stopPropagation();setMenu(!mm.classList.contains('open'))});
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('click',e=>{if(!mm.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){setMenu(false);mb.focus()}});
+
+const jnotes=['The lead story gets the room a magazine cover would, with four photo cards, text-only section rows and a Most read list below.','Articles open with a section pill, a big headline and a standfirst, then a full-width photo and a 680px reading column.','Pull quotes in Zori blue, and key numbers shown as the same stat cards Zori uses in its dashboard.'];
+const jt=document.getElementById('jtabs');if(jt){const jimgs=[...document.querySelectorAll('.jwin img')],jn=document.getElementById('jnote'),ju=document.getElementById('jurl'),jurls=['zori-journal.vercel.app','zori-journal.vercel.app/#/a/tailor','zori-journal.vercel.app/#/a/tailor'];
+jt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.j;jt.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-selected',k===i));jimgs.forEach((im,k)=>im.classList.toggle('on',k===i));jn.textContent=jnotes[i];ju.textContent=jurls[i];ju.href='https://'+jurls[i]})}
+
+document.querySelectorAll('.stk').forEach(el=>{let sx,sy,ox=0,oy=0,on=false;const mv=e=>{if(!on)return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=ox+'px '+oy+'px'};const up=()=>{on=false;el.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};el.addEventListener('pointerdown',e=>{e.preventDefault();on=true;el.classList.add('drag');sx=e.clientX-ox;sy=e.clientY-oy;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})});
+
+(()=>{const chat=document.querySelector('#about .chat');if(!chat)return;
+ const qs=[...chat.querySelectorAll('.q')];const pairs=qs.map(q=>[q,q.nextElementSibling]);
+ chat.setAttribute('aria-live','polite');
+ pairs.slice(1).forEach(([q,a])=>{q.hidden=true;a.hidden=true});
+ const wrap=document.createElement('div');wrap.className='askwrap';
+ wrap.innerHTML='<span class="lbl">Ask me something</span><div class="chips2"></div>';
+ chat.append(wrap);const box=wrap.querySelector('.chips2');
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ pairs.slice(1).forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q.textContent;box.append(b);
+  b.addEventListener('click',()=>{b.remove();chat.insertBefore(q,wrap);chat.insertBefore(a,wrap);q.hidden=false;q.classList.add('pop');
+   const done=()=>{a.hidden=false;a.classList.add('pop');if(!box.querySelector('button')){wrap.querySelector('.lbl').textContent='That’s everything';box.innerHTML='<a href="#contact">Let’s talk →</a>'}};
+   if(fast){done();return}
+   const t=document.createElement('div');t.className='typing';t.setAttribute('aria-label','Blessing is typing');t.innerHTML='<i></i><i></i><i></i>';chat.insertBefore(t,wrap);
+   setTimeout(()=>{t.remove();done()},750)})});
+})();
+
+/* nav: shrink on scroll, hide on scroll down */
+(()=>{const top=document.querySelector('.top');let last=scrollY;addEventListener('scroll',()=>{const y=scrollY;top.classList.toggle('scrolled',y>20);const open=document.getElementById('mmenu').classList.contains('open');top.classList.toggle('hide',y>last&&y>400&&!open);last=y},{passive:true})})();
+/* reveal on scroll */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const els=document.querySelectorAll('.case .ch,.sh,.wg a,.ag figure,.jobs li,.ndag article,.abg>div,.jdemo,.jphones figure,.decs figure');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*60)+'ms';io.observe(el)})})();
+/* gentle tilt on cards */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(hover: none)').matches)return;
+ document.querySelectorAll('.wg a,.ag figure').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})})})();
+/* back to top */
+(()=>{const b=document.createElement('a');b.href='#hi';b.className='totop';b.setAttribute('aria-label','Back to top');b.textContent='↑';document.body.append(b);addEventListener('scroll',()=>b.classList.toggle('on',scrollY>1600),{passive:true})})();
+const links=[...document.querySelectorAll('#nav .navlinks a, #mmenu a')];
+const map={billflow:'#work',zori:'#work',bricklane:'#work',journal:'#work',nda:'#work',web:'#web',apps:'#apps',about:'#about',experience:'#experience'};
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const h=map[e.target.id];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h))}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],article[id]').forEach(s=>navObs.observe(s));
+}
+</script>
+
+<script>
+{
+const tray=document.getElementById('tray'),note=document.getElementById('note'),picked=document.getElementById('picked'),send=document.getElementById('send'),clr=document.getElementById('clr');
+const all=[...tray.querySelectorAll('.sk')];all.forEach((el,i)=>el.dataset.i=i);
+const home=el=>{const g=tray.querySelector(`.gs[data-g="${el.dataset.g}"]`);const after=[...g.children].find(c=>+c.dataset.i>+el.dataset.i);g.insertBefore(el,after||null)};
+const pop=el=>{el.classList.remove('land');void el.offsetWidth;el.classList.add('land')};
+const update=()=>{const ps=[...picked.children];const on=ps.length>0;send.classList.toggle('off',!on);send.setAttribute('aria-disabled',!on);clr.hidden=!on;
+  const by=g=>ps.filter(p=>p.dataset.g===g).map(p=>p.textContent).join(', ');
+  const lines=[['I’m reaching out about',by('a')],['It’s for',by('b')],['Timing',by('c')]].filter(l=>l[1]).map(l=>l[0]+': '+l[1]);
+  const body='Hi Blessing,\n\n'+lines.join('\n')+'\n\nA bit more about it:\n\n';
+  send.href='mailto:fayokebg@gmail.com?subject='+encodeURIComponent('A sticker note from your portfolio')+'&body='+encodeURIComponent(body);
+  all.forEach(el=>el.setAttribute('aria-pressed',el.parentElement===picked))};
+const toggle=el=>{if(el.parentElement===picked)home(el);else picked.appendChild(el);pop(el);update()};
+const overNote=(x,y)=>{const r=note.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+all.forEach(el=>{let sx,sy,moved=false,on=false;
+  const mv=e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;el.classList.add('drag');el.style.translate=dx+'px '+dy+'px';note.classList.toggle('over',overNote(e.clientX,e.clientY))};
+  const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!on)return;on=false;
+    el.classList.remove('drag');el.style.translate='';note.classList.remove('over');
+    if(!moved){toggle(el);return}
+    const inNote=e.type==='pointerup'&&overNote(e.clientX,e.clientY);
+    if(inNote&&el.parentElement!==picked){picked.appendChild(el);pop(el);update()}
+    else if(!inNote&&el.parentElement===picked){home(el);pop(el);update()}};
+  el.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();on=true;moved=false;sx=e.clientX;sy=e.clientY;addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  el.addEventListener('click',e=>{if(e.detail===0)toggle(el)});
+});
+clr.addEventListener('click',()=>{[...picked.children].forEach(home);update()});
+update();
+}
+</script>
+</body>
+</html>
