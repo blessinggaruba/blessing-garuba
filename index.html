@@ -754,7 +754,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .nf .send{margin-left:0}
 .nalt{margin:10px 0 0;font:500 13px var(--s);color:#6b6b6b}
 .stamp{position:absolute;right:26px;top:96px;font:800 22px var(--d);color:var(--hot);border:3px solid var(--hot);border-radius:10px;padding:4px 12px;rotate:-12deg;opacity:0;scale:1.6;pointer-events:none;transition:opacity .25s,scale .35s cubic-bezier(.3,1.6,.5,1)}
-.note.sent .stamp{opacity:1;scale:1}
+.nst{margin:12px 0 0;font:600 14px var(--s);color:#161616;background:#fff4cc;border:2px solid #161616;border-radius:12px;padding:8px 12px}
+.nst[hidden]{display:none}
 .burst{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
 .nbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#161616;color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 8px 8px 18px;font:600 15px var(--s);box-shadow:0 10px 30px rgba(0,0,0,.35);translate:0 140%;transition:translate .35s cubic-bezier(.3,1.4,.5,1)}
@@ -802,8 +803,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
         <p class="sub">Here’s what I’d love to talk about:</p>
         <div class="picked" id="picked" aria-live="polite"></div>
         <label class="xtra" for="extra"><span>Anything else? <small>Optional</small></span><textarea id="extra" rows="2" maxlength="300" placeholder="Your name, company or a line about the project"></textarea></label>
-        <div class="stamp" id="stamp" aria-hidden="true">Sent ✓</div>
         <div class="nf"><button type="button" class="clr" id="clr" hidden>Start over</button><span class="hint" id="hint">Add a sticker to send</span><button type="button" class="cpy" id="cpynote" hidden>Copy note</button><a class="send off" id="send" href="mailto:fayokebg@gmail.com" aria-disabled="true">Send note →</a></div>
+        <p class="nst" id="nst" role="status" hidden>Opening your email app with this note. Just press send there.</p>
         <p class="nalt" id="nalt" hidden>No email app? Copy the note and send it to <b>fayokebg@gmail.com</b>.</p>
       </div>
     </div>
@@ -1000,7 +1001,7 @@ const all=[...tray.querySelectorAll('.sk')];all.forEach((el,i)=>el.dataset.i=i);
 const home=el=>{const g=tray.querySelector(`.gs[data-g="${el.dataset.g}"]`);const after=[...g.children].find(c=>+c.dataset.i>+el.dataset.i);g.insertBefore(el,after||null)};
 const pop=el=>{el.classList.remove('land');void el.offsetWidth;el.classList.add('land')};
 const extra=document.getElementById('extra'),hint=document.getElementById('hint'),cpy=document.getElementById('cpynote'),nalt=document.getElementById('nalt'),nbar=document.getElementById('nbar'),nbc=document.getElementById('nbc');let noteText='';
-const update=()=>{const ps=[...picked.children];const on=ps.length>0;send.classList.toggle('off',!on);send.setAttribute('aria-disabled',!on);clr.hidden=!on;hint.hidden=on;cpy.hidden=!on;nalt.hidden=!on;note.classList.remove('sent');nbc.textContent=ps.length+(ps.length===1?' sticker':' stickers')+' on your note';bar();
+const update=()=>{const ps=[...picked.children];const on=ps.length>0;send.classList.toggle('off',!on);send.setAttribute('aria-disabled',!on);clr.hidden=!on;hint.hidden=on;cpy.hidden=!on;nalt.hidden=!on;note.classList.remove('sent');document.getElementById('nst').hidden=true;nbc.textContent=ps.length+(ps.length===1?' sticker':' stickers')+' on your note';bar();
   const by=g=>ps.filter(p=>p.dataset.g===g).map(p=>p.textContent).join(', ');
   const lines=[['I’m reaching out about',by('a')],['It’s for',by('b')],['Timing',by('c')]].filter(l=>l[1]).map(l=>l[0]+': '+l[1]);
   const more=extra.value.trim();const body='Hi Blessing,\n\n'+lines.join('\n')+'\n\n'+(more?more+'\n\n':'A bit more about it:\n\n');noteText='To: fayokebg@gmail.com\nSubject: A sticker note from your portfolio\n\n'+body;
@@ -1025,7 +1026,7 @@ clr.addEventListener('click',()=>{[...picked.children].forEach(home);extra.value
 extra.addEventListener('input',update);
 cpy.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(noteText);ok=true}catch(e){const t=document.createElement('textarea');t.value=noteText;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
  cpy.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>cpy.textContent='Copy note',1800)});
-send.addEventListener('click',e=>{if(send.classList.contains('off')){e.preventDefault();return}note.classList.add('sent');
+send.addEventListener('click',e=>{if(send.classList.contains('off')){e.preventDefault();return}note.classList.add('sent');document.getElementById('nst').hidden=false;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=send.getBoundingClientRect(),n=note.getBoundingClientRect(),cs=['#ffd84d','#f6b8c8','#bfe8d2','#d9d2ff','#e8467c'];
   for(let i=0;i<14;i++){const d=document.createElement('i');d.className='burst';const a=Math.PI*2*i/14;d.style.left=(r.left-n.left+r.width/2)+'px';d.style.top=(r.top-n.top+r.height/2)+'px';d.style.background=cs[i%5];d.style.setProperty('--x',Math.cos(a)*70+'px');d.style.setProperty('--y',Math.sin(a)*70+'px');note.append(d);setTimeout(()=>d.remove(),900)}}});
 let noteVis=false,boardVis=false;
