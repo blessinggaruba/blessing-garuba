@@ -102,7 +102,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
   <div class="wrap hg">
     <div>
       <span class="chip">Product designer · Nigeria</span>
-      <h1 style="margin-top:20px">Hey, I’m Blessing. I make the complex feel <span>simple.</span></h1>
+      <h1 style="margin-top:20px" aria-label="Hey, I’m Blessing. I make the complex feel simple."><em class="w" style="--d:0ms">Hey,</em> <em class="w" style="--d:60ms">I’m</em> <em class="w" style="--d:120ms">Blessing.</em> <em class="w" style="--d:180ms">I</em> <em class="w" style="--d:240ms">make</em> <em class="w" style="--d:300ms">the</em> <em class="w" style="--d:360ms">complex</em> <em class="w" style="--d:420ms">feel</em> <em class="w" style="--d:480ms"><span>simple.</span></em></h1>
       <p class="lede">I design web and mobile products across fintech, SaaS, real estate and local business, combining product thinking with AI-powered workflows to make experiences that are clear, thoughtful and genuinely useful.</p>
       <div class="btns"><a class="btn dark" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
       <div class="worked"><span>Worked with</span><ul><li>Votlax</li><li>VeloqPay</li><li>Solvra</li><li>TrustPay</li><li>BrickLane</li><li>VisaMatch UK</li></ul></div>
@@ -762,6 +762,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .nbar button{background:var(--sun);color:#161616;border:0;border-radius:99px;padding:10px 16px;font:700 14px var(--s);cursor:pointer}
 @media(min-width:821px){.nbar{display:none}}
 @media (prefers-reduced-motion:reduce){.nbar{transition:translate .2s ease!important}.stamp{transition:opacity .2s!important;scale:1}.burst{display:none}}
+
+/* hero headline entrance */
+.hero h1 .w{font-style:normal;display:inline-block;animation:rise .7s var(--d) cubic-bezier(.2,.8,.25,1.15) both}
+@keyframes rise{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
+.hero h1 span{animation-delay:1s!important}
+@media (prefers-reduced-motion:reduce){.hero h1 .w{animation:none}}
 </style>
 <section class="band" id="contact">
   <div class="wrap">
